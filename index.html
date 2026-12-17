@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ਮਹਾਨ ਕੋਸ਼</title>
+<meta name="description" content="ਭਾਈ ਕਾਨ੍ਹ ਸਿੰਘ ਨਾਭਾ ਜੀ ਦਾ ਮਹਾਨ ਕੋਸ਼: ਕੋਈ ਵੀ ਸ਼ਬਦ ਲਿਖੋ ਤੇ ਕੋਸ਼ ਵਾਲਾ ਪੂਰਾ ਅਰਥ ਉਸੇ ਤਰ੍ਹਾਂ ਵੇਖੋ।">
+<meta name="theme-color" content="#1d3f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ਮਹਾਨ ਕੋਸ਼">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#16181d;--mut:#5b6170;--blue:#1d3f8f;--blue2:#eef2fc;--kes:#d9680f;--card:#fff;--line:#e2e5ec;--hw:#1d3f8f}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1420;--ink:#e9ecf2;--mut:#9aa3b5;--blue2:#18233d;--kes:#f39a4c;--card:#151c2b;--line:#273149;--hw:#9db8ff}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Gurmukhi Sangam MN","Gurmukhi MN","Mukta Mahee","Noto Sans Gurmukhi",system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) max(4vw,14px) 12px;box-shadow:0 2px 12px #0003}
+.top{display:flex;align-items:baseline;gap:10px;max-width:820px;margin:0 auto 8px}
+h1{font-size:26px;line-height:1.1;margin:0}
+.sub{font-size:14px;opacity:.85}
+form{display:flex;gap:8px;max-width:820px;margin:0 auto}
+input[type=search]{flex:1;font:600 22px inherit;font-family:inherit;padding:10px 14px;border-radius:12px;border:0;background:#fff;color:#111;min-height:52px}
+.go{background:var(--kes);color:#fff;border:0;border-radius:12px;font:700 19px inherit;font-family:inherit;padding:0 18px;min-height:52px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--kes);outline-offset:2px}
+main{max-width:820px;margin:0 auto;padding:14px max(4vw,14px) calc(env(safe-area-inset-bottom) + 60px)}
+.status{color:var(--mut);font-size:15px;margin:0 0 10px}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--kes);width:0}
+.ent{background:var(--card);border:2px solid var(--blue);border-radius:16px;padding:14px;margin:0 0 16px}
+.hw{font-size:34px;font-weight:700;line-height:1.25;color:var(--hw)}
+.meta{font-size:14px;color:var(--mut)}
+.scan{display:block;width:100%;background:#fff;border-radius:8px;margin:10px 0 0}
+.scanbox{background:#fff;border-radius:10px;padding:4px 2px;margin-top:8px;min-height:40px;cursor:zoom-in}
+.wait{color:#666;font-size:15px;padding:8px}
+.txt{white-space:pre-line;margin-top:10px;font-size:var(--fs,19px);line-height:1.8}
+.txt .q{font-weight:700;color:var(--hw)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--line);background:var(--blue2);color:var(--ink);border-radius:10px;padding:8px 14px;font:600 16px inherit;font-family:inherit;min-height:44px}
+.btn.k{background:var(--kes);color:#fff;border:0}
+h2{font-size:20px;margin:22px 0 8px;border-bottom:2px solid var(--kes);padding-bottom:4px}
+.list{display:grid;gap:8px}
+.w{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:start;width:100%;color:var(--ink);font:inherit;min-height:52px}
+.w b{font-size:22px;flex:1;color:var(--hw)}
+.w span{font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
+.w::after{content:"›";color:var(--kes);font-size:24px;font-weight:700}
+.empty{padding:20px 4px;color:var(--mut)}
+.empty h3{color:var(--ink);font-size:22px;margin:0 0 8px}
+.recent{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#viewer{position:fixed;inset:0;background:#000e;z-index:20;display:none;flex-direction:column}
+#viewer.on{display:flex}
+.vbar{display:flex;gap:6px;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;background:#111;color:#fff;flex-wrap:wrap}
+.vbar .btn{background:#222;color:#fff;border-color:#444}
+.vbar span{font-size:15px;margin:0 auto 0 6px}
+.vwrap{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
+.vwrap canvas{display:block;margin:0 auto;background:#fff;width:100%}
+.tools{display:flex;gap:6px;justify-content:flex-end;max-width:820px;margin:0 auto 8px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><h1>ਮਹਾਨ ਕੋਸ਼</h1><span class="sub">ਭਾਈ ਕਾਨ੍ਹ ਸਿੰਘ ਨਾਭਾ</span></div>
+ <form id="f" role="search" autocomplete="off">
+  <input id="q" type="search" placeholder="ਸ਼ਬਦ ਲਿਖੋ…" aria-label="ਸ਼ਬਦ ਖੋਜੋ" enterkeyhint="search" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <button class="go" type="submit">ਖੋਜ</button>
+ </form>
+</header>
+<main>
+ <div class="status" id="status">ਕੋਸ਼ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…<div class="bar"><i id="pbar"></i></div></div>
+ <div class="tools" id="tools" hidden><button class="btn" id="fsm" aria-label="ਅੱਖਰ ਛੋਟੇ">ਅ−</button><button class="btn" id="fsp" aria-label="ਅੱਖਰ ਵੱਡੇ">ਅ+</button></div>
+ <div id="out"></div>
+</main>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="ਕੋਸ਼ ਦਾ ਪੰਨਾ">
+ <div class="vbar"><button class="btn" id="vprev">‹ ਪਿਛਲਾ</button><button class="btn" id="vnext">ਅਗਲਾ ›</button>
+  <button class="btn" id="vzo">−</button><button class="btn" id="vzi">+</button><span id="vlab"></span><button class="btn" id="vclose">ਬੰਦ ✕</button></div>
+ <div class="vwrap"><canvas id="vimg"></canvas></div>
+</div>
+<script type="module">
+import * as pdfjs from './pdf.min.js';
+pdfjs.GlobalWorkerOptions.workerSrc='./pdf.worker.min.js';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PN=n=>String(n).replace(/[0-9]/g,d=>'੦੧੨੩੪੫੬੭੮੯'[d]);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const isG=s=>/[਀-੿]/.test(s);
+// exact key keeps tippi, addak and nukta (bindi counts as tippi); loose key drops them, for "similar words"
+const wkey=s=>String(s).normalize('NFD').replace(/ਂ/g,'ੰ').replace(/[^਀-੿]/g,'');
+const nk=k=>k.replace(/਼/g,'');
+const gkey=s=>String(s).normalize('NFD').replace(/[਼ੱੰਂਁ੍ੑੵ]/g,'').replace(/ੀ/g,'ਿ').replace(/ੂ/g,'ੁ').replace(/[^ਅ-੥]/g,'');
+
+// ---- entries: [headwords joined by |, text, page, y, next page, next y] (pages counted from 0, y in PDF points from the top)
+let E=[];const EX=new Map(),NK=new Map();let LK=[];
+async function loadWords(){
+ const res=await fetch('words.json');const total=+res.headers.get('content-length')||19132253;
+ const rd=res.body.getReader();const ch=[];let n=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('#pbar').style.width=Math.min(100,n/total*100)+'%'}
+ E=JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));
+ const lk=[];
+ E.forEach((e,i)=>{for(const h of e[0].split('|')){const k=wkey(h);if(!k)continue;
+  if(!EX.has(k))EX.set(k,[]);EX.get(k).push(i);const n2=nk(k);if(!NK.has(n2))NK.set(n2,[]);NK.get(n2).push(i);lk.push([gkey(h),i,h])}});
+ LK=lk;
+ $('#status').textContent=`${PN(E.length)} ਸ਼ਬਦ ਤਿਆਰ ਹਨ। ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ ਚੱਲਦਾ ਹੈ।`;
+ $('#tools').hidden=false;if(cur)run()}
+
+// ---- the PDF itself, for showing each entry exactly as printed
+let DOC=null;
+function pdf(){return DOC||(DOC=pdfjs.getDocument({url:'mahankosh.pdf',disableAutoFetch:false}).promise.catch(e=>{DOC=null;throw e}))}
+const TOP=66,BOT=724,X0=64,X1=548;
+function segs(e){const [,,p,y,np,ny]=e;const s=[];
+ if(np===p){s.push([p,y-3,ny-3]);return s}
+ s.push([p,y-3,BOT]);for(let k=p+1;k<np;k++)s.push([k,TOP,BOT]);if(ny-3>TOP+4)s.push([np,TOP,ny-3]);return s}
+async function drawPart(p,y0,y1,cssW){const doc=await pdf();const page=await doc.getPage(p+1);
+ const dpr=Math.min(3,window.devicePixelRatio||1);const scale=cssW/(X1-X0)*dpr;
+ const vp=page.getViewport({scale,offsetX:-X0*scale,offsetY:-y0*scale});
+ const c=document.createElement('canvas');c.width=Math.round((X1-X0)*scale);c.height=Math.max(1,Math.round((y1-y0)*scale));c.className='scan';
+ const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+ await page.render({canvasContext:ctx,viewport:vp}).promise;return c}
+async function drawEntry(i,box){const e=E[i];box.innerHTML='<div class="wait">ਕੋਸ਼ ਦਾ ਪਾਠ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…</div>';
+ try{const w=box.clientWidth||340;const parts=[];for(const [p,a,b] of segs(e))parts.push(await drawPart(p,a,b,w));
+  box.innerHTML='';parts.forEach(c=>box.append(c))}
+ catch(err){box.innerHTML='<div class="wait">ਪਾਠ ਨਹੀਂ ਖੁੱਲ੍ਹਿਆ। ਫਿਰ ਖੋਜ ਦਬਾਓ।</div>'}}
+
+// ---- search
+let cur='',more=40;
+function find(q){const qs=wkey(q),qg=gkey(q);
+ let exact=(EX.get(qs)||[]).slice();if(!exact.length)exact=(NK.get(nk(qs))||[]).slice();
+ const seen=new Set(exact);const sim=[];
+ if(qg.length){for(const [k,i,h] of LK){if(seen.has(i))continue;
+  let s=0;if(k===qg)s=1000;else if(k.startsWith(qg))s=500-(k.length-qg.length);
+  if(s>0){seen.add(i);sim.push([s,i,h])}}}
+ sim.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);return {exact,sim}}
+function textHTML(t){let h=esc(t).replace(/&quot;([^"]{2,400}?)&quot;/g,'<span class="q">“$1”</span>');
+ return h.replace(/\s(?=[੦-੯]{1,2}\.\s)/g,'\n')}
+function card(i,showNav){const e=E[i];const hs=e[0].split('|');
+ return `<section class="ent" data-i="${i}"><div class="hw">${esc(hs.join(', '))}</div>
+ <div class="meta">ਪੰਨਾ ${PN(e[2]+1)}</div>
+ <div class="scanbox" data-pg="${e[2]}"></div>
+ <details open><summary class="btn" style="display:inline-flex;align-items:center;margin-top:10px;list-style:none">ਲਿਖਤ ਰੂਪ (ਵੱਡੇ ਅੱਖਰ)</summary><div class="txt">${textHTML(e[1])}</div>
+ <p class="meta">ਲਿਖਤ ਰੂਪ ਪੁਰਾਣੇ ਅੱਖਰਾਂ ਤੋਂ ਬਦਲਿਆ ਹੈ; ਕਿਤੇ ਕੋਈ ਅੱਖਰ ਵੱਖਰਾ ਹੋ ਸਕਦਾ ਹੈ ਤੇ ਹਿੰਦੀ/ਫ਼ਾਰਸੀ ਲਿਪੀ ਵਾਲੇ ਸ਼ਬਦ ਸਿਰਫ਼ ਉੱਪਰਲੇ ਪਾਠ ਵਿਚ ਹਨ।</p></details>
+ ${showNav?`<div class="row"><button class="btn" data-go="${i-1}" ${i>0?'':'disabled'}>‹ ਪਿਛਲਾ ਸ਼ਬਦ</button><button class="btn" data-go="${i+1}" ${i<E.length-1?'':'disabled'}>ਅਗਲਾ ਸ਼ਬਦ ›</button></div>`:''}</section>`}
+function home(){const rec=store.get('mk-rec',[]);
+ $('#out').innerHTML=`<div class="empty"><h3>ਕਿਹੜਾ ਸ਼ਬਦ ਲੱਭਣਾ ਹੈ?</h3>
+ <p>ਉੱਪਰ ਗੁਰਮੁਖੀ ਵਿਚ ਸ਼ਬਦ ਲਿਖੋ ਤੇ ਖੋਜ ਦਬਾਓ। ਮਹਾਨ ਕੋਸ਼ ਵਿਚ ਉਸ ਸ਼ਬਦ ਦਾ ਪੂਰਾ ਅਰਥ ਉਸੇ ਤਰ੍ਹਾਂ ਆਵੇਗਾ ਜਿਵੇਂ ਕੋਸ਼ ਵਿਚ ਛਪਿਆ ਹੈ।</p>
+ <p>ਬੋਲ ਕੇ ਲਿਖਣ ਲਈ ਫ਼ੋਨ ਦੇ ਕੀਬੋਰਡ ਵਾਲਾ ਮਾਈਕ ਦਬਾਓ (ਕੀਬੋਰਡ ਪੰਜਾਬੀ ਹੋਵੇ)।</p>
+ ${rec.length?`<p class="meta">ਪਿਛਲੀਆਂ ਖੋਜਾਂ</p><div class="recent">${rec.map(r=>`<button class="btn" data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div>`:''}</div>`}
+let single=-1;
+function run(){single=-1;const q=cur;if(!q){home();return}
+ if(!E.length){$('#out').innerHTML='<p class="empty">ਕੋਸ਼ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ, ਥੋੜ੍ਹਾ ਰੁਕੋ…</p>';return}
+ if(!isG(q)){$('#out').innerHTML='<p class="empty">ਗੁਰਮੁਖੀ ਵਿਚ ਸ਼ਬਦ ਲਿਖੋ।</p>';return}
+ const {exact,sim}=find(q);let html='';
+ if(exact.length)html+=exact.map(i=>card(i,exact.length===1)).join('');
+ else html+=`<section class="ent"><div class="hw">${esc(q)}</div><p>ਇਹ ਸ਼ਬਦ ਮਹਾਨ ਕੋਸ਼ ਵਿਚ ਇਸੇ ਸ਼ਬਦ-ਜੋੜ ਨਾਲ ਨਹੀਂ ਮਿਲਿਆ। ਹੇਠਾਂ ਮਿਲਦੇ-ਜੁਲਦੇ ਸ਼ਬਦ ਵੇਖੋ।</p></section>`;
+ if(sim.length){html+=`<h2>ਮਿਲਦੇ-ਜੁਲਦੇ ਸ਼ਬਦ</h2><div class="list">${sim.slice(0,more).map(([s,i,h])=>`<button class="w" data-e="${i}"><b>${esc(h)}</b><span>${esc(E[i][1].slice(0,60))}</span></button>`).join('')}</div>`;
+  if(sim.length>more)html+=`<div class="row"><button class="btn" data-more="1">ਹੋਰ ਵੇਖੋ</button></div>`}
+ html+=`<div class="row"><button class="btn" data-in="1">“${esc(q)}” ਹੋਰ ਸ਼ਬਦਾਂ ਦੇ ਅਰਥਾਂ ਵਿਚ ਲੱਭੋ</button></div><div id="inside"></div>`;
+ $('#out').innerHTML=html;paint()}
+function showOne(i){single=i;window.scrollTo(0,0);$('#out').innerHTML=card(i,true)+`<div class="row"><button class="btn" data-back="1">‹ ਖੋਜ ਵੱਲ ਵਾਪਸ</button></div>`;paint()}
+function paint(){for(const b of document.querySelectorAll('.ent .scanbox')){const i=+b.closest('.ent').dataset.i;drawEntry(i,b)}}
+function inside(q){const n=q.trim();const out=[];for(let i=0;i<E.length&&out.length<60;i++)if(E[i][1].includes(n))out.push(i);
+ $('#inside').innerHTML=out.length?`<h2>ਇਹ ਸ਼ਬਦ ਇਨ੍ਹਾਂ ਸ਼ਬਦਾਂ ਦੇ ਅਰਥਾਂ ਵਿਚ ਆਉਂਦਾ ਹੈ</h2><div class="list">${out.map(i=>`<button class="w" data-e="${i}"><b>${esc(E[i][0].split('|')[0])}</b><span>${esc(E[i][1].slice(0,60))}</span></button>`).join('')}</div>`:'<p class="empty">ਹੋਰ ਅਰਥਾਂ ਵਿਚ ਨਹੀਂ ਮਿਲਿਆ।</p>'}
+$('#out').addEventListener('click',ev=>{const t=ev.target;
+ const q=t.closest('[data-q]');if(q){$('#q').value=q.dataset.q;go();return}
+ const e=t.closest('[data-e]');if(e){showOne(+e.dataset.e);return}
+ const g=t.closest('[data-go]');if(g){const i=+g.dataset.go;if(i>=0&&i<E.length){showOne(i);history.replaceState(null,'')}return}
+ if(t.closest('[data-more]')){more+=40;run();return}
+ if(t.closest('[data-back]')){run();return}
+ if(t.closest('[data-in]')){inside(cur);return}
+ const sb=t.closest('.scanbox');if(sb)openPage(+sb.dataset.pg)});
+function go(){const q=$('#q').value.trim();cur=q;more=40;
+ if(q){const rec=store.get('mk-rec',[]).filter(x=>x!==q);rec.unshift(q);store.set('mk-rec',rec.slice(0,12))}
+ window.scrollTo(0,0);run()}
+$('#f').addEventListener('submit',ev=>{ev.preventDefault();$('#q').blur();go()});
+
+// ---- full page viewer
+let vp=0,zoom=100;
+async function openPage(p){vp=Math.max(0,Math.min(3651,p));$('#viewer').classList.add('on');$('#vlab').textContent='ਪੰਨਾ '+PN(vp+1);
+ try{const doc=await pdf();const page=await doc.getPage(vp+1);const w=$('.vwrap').clientWidth*zoom/100;const dpr=Math.min(3,devicePixelRatio||1);
+  const v0=page.getViewport({scale:1});const v=page.getViewport({scale:w/v0.width*dpr});const c=$('#vimg');c.width=v.width;c.height=v.height;c.style.width=zoom+'%';
+  await page.render({canvasContext:c.getContext('2d'),viewport:v}).promise}catch(e){$('#vlab').textContent='ਪੰਨਾ ਨਹੀਂ ਖੁੱਲ੍ਹਿਆ'}}
+$('#vprev').onclick=()=>openPage(vp-1);$('#vnext').onclick=()=>openPage(vp+1);
+$('#vzi').onclick=()=>{zoom=Math.min(300,zoom+50);openPage(vp)};$('#vzo').onclick=()=>{zoom=Math.max(100,zoom-50);openPage(vp)};
+$('#vclose').onclick=()=>$('#viewer').classList.remove('on');
+
+// ---- text size for the written form
+let fs=store.get('mk-fs',19);const setFs=v=>{fs=Math.max(15,Math.min(30,v));document.documentElement.style.setProperty('--fs',fs+'px');store.set('mk-fs',fs)};setFs(fs);
+$('#fsm').onclick=()=>setFs(fs-2);$('#fsp').onclick=()=>setFs(fs+2);
+
+home();
+loadWords().catch(()=>{$('#status').textContent='ਕੋਸ਼ ਨਹੀਂ ਖੁੱਲ੍ਹਿਆ। ਇੰਟਰਨੈੱਟ ਨਾਲ ਜੋੜ ਕੇ ਫਿਰ ਖੋਲ੍ਹੋ।'});
+pdf().catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
