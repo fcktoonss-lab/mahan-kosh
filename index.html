@@ -14,58 +14,124 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#16181d;--mut:#5b6170;--blue:#1d3f8f;--blue2:#eef2fc;--kes:#d9680f;--card:#fff;--line:#e2e5ec;--hw:#1d3f8f}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1420;--ink:#e9ecf2;--mut:#9aa3b5;--blue2:#18233d;--kes:#f39a4c;--card:#151c2b;--line:#273149;--hw:#9db8ff}}
+:root{color-scheme:light dark;--bg:#f6f3ec;--ink:#1a1c22;--mut:#626878;--blue:#1d3f8f;--blue2:#e9eefb;--kes:#c85a06;--kes2:#fdf1e4;--card:#fff;--line:#e3ddd0;--hw:#1d3f8f;--shadow:0 1px 2px #0000000d,0 6px 18px #1d3f8f12}
+@media(prefers-color-scheme:dark){:root{--bg:#0d121d;--ink:#e9ecf2;--mut:#9aa3b5;--blue2:#18233d;--kes:#f39a4c;--kes2:#2b2013;--card:#151c2b;--line:#273149;--hw:#a9c0ff;--shadow:0 1px 2px #0006}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Gurmukhi Sangam MN","Gurmukhi MN","Noto Sans Gurmukhi","Mukta Mahee",system-ui,sans-serif;overflow-x:clip}
-header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) max(4vw,14px) 12px;box-shadow:0 2px 12px #0003}
-.top{display:flex;align-items:baseline;gap:10px;max-width:820px;margin:0 auto 8px}
-h1{font-size:26px;line-height:1.1;margin:0}
-.sub{font-size:14px;opacity:.85}
-form{display:flex;gap:8px;max-width:820px;margin:0 auto}
-input[type=search]{flex:1;font-size:22px;font-weight:600;font-family:inherit;padding:10px 14px;border-radius:12px;border:0;background:#fff;color:#111;min-height:52px}
-.go{background:var(--kes);color:#fff;border:0;border-radius:12px;font-size:19px;font-weight:700;font-family:inherit;padding:0 18px;min-height:52px}
-button{cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Gurmukhi MN","Gurmukhi Sangam MN","Noto Sans Gurmukhi","Mukta Mahee",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;font:inherit;color:inherit}
 button:focus-visible,input:focus-visible{outline:3px solid var(--kes);outline-offset:2px}
-main{max-width:820px;margin:0 auto;padding:14px max(4vw,14px) calc(env(safe-area-inset-bottom) + 60px)}
-.status{color:var(--mut);font-size:15px;margin:0 0 10px}
-.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--kes);width:0}
-.ent{background:var(--card);border:2px solid var(--blue);border-radius:16px;padding:14px 16px;margin:0 0 16px}
-.hw{font-size:34px;font-weight:700;line-height:1.3;color:var(--hw)}
-.meta{font-size:14px;color:var(--mut)}
-.txt{margin-top:6px;font-size:var(--fs,20px);line-height:1.85;overflow-wrap:anywhere}
-.txt p{margin:0 0 8px}
-.txt .q{font-weight:700;color:var(--hw)}
-.txt .x{color:var(--kes);font-weight:700;text-decoration:underline;background:none;border:0;padding:0;font:inherit;font-weight:700}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) max(4vw,14px) 12px;box-shadow:0 2px 14px #0003}
+.top{display:flex;align-items:center;gap:10px;max-width:820px;margin:0 auto 8px;min-height:36px}
+.back{background:#ffffff26;border:0;color:#fff;border-radius:10px;min-width:44px;min-height:40px;font-size:22px;font-weight:700;line-height:1;padding:0 10px}
+h1{font-size:24px;line-height:1.1;margin:0}
+.sub{font-size:13px;opacity:.85}
+form{display:flex;gap:8px;max-width:820px;margin:0 auto}
+.box{flex:1;position:relative;display:flex}
+input[type=search]{flex:1;width:100%;font-size:22px;font-weight:600;font-family:inherit;padding:10px 46px 10px 14px;border-radius:14px;border:0;background:#fff;color:#111;min-height:52px;-webkit-appearance:none;appearance:none}
+input[type=search]::-webkit-search-cancel-button{display:none}
+.clr{position:absolute;inset-inline-end:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#5b6170;font-size:22px}
+.go{background:var(--kes);color:#fff;border:0;border-radius:14px;font-size:19px;font-weight:700;padding:0 18px;min-height:52px}
+@media(prefers-color-scheme:dark){.go{color:#1a1208}}
+main{max-width:820px;margin:0 auto;padding:14px max(4vw,14px) calc(env(safe-area-inset-bottom) + 96px)}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--kes);width:0;transition:width .2s}
+.mut{color:var(--mut);font-size:15px}
+h2{font-size:17px;margin:22px 0 10px;color:var(--mut);font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+/* word card */
+.ent{background:var(--card);border-radius:20px;padding:16px 16px 14px;margin:0 0 16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hwrow{display:flex;align-items:flex-start;gap:8px}
+.hw{flex:1;font-size:36px;font-weight:700;line-height:1.3;color:var(--hw);overflow-wrap:anywhere}
+.hw small{display:block;font-size:19px;font-weight:600;color:var(--mut)}
+.star{border:0;background:none;font-size:30px;line-height:1;min-width:48px;min-height:48px;color:var(--mut)}
+.star.on{color:var(--kes)}
+.note1{background:var(--kes2);border-radius:12px;padding:8px 12px;font-size:16px;margin:0 0 12px}
+.count{font-size:14px;color:var(--mut);margin:2px 0 10px}
+.txt{font-size:var(--fs,20px);line-height:1.8;overflow-wrap:anywhere}
+.senses{list-style:none;margin:0;padding:0}
+.sense{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.sense:first-child{border-top:0;padding-top:4px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-size:17px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+@media(prefers-color-scheme:dark){.num{background:#31509f}}
+.sb{flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:2px 0 6px;font-size:15px;line-height:1.4}
+.tag{border-radius:8px;padding:2px 9px;font-weight:700;background:var(--blue2);color:var(--hw)}
+.tag.pos{background:none;border:1px solid var(--line);color:var(--mut);font-weight:600}
+.orig{font-size:1.15em;color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
+.pill{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 14px;font-size:1em;font-weight:600;line-height:1.5;text-align:start}
+.pill.k{border-color:#1d3f8f40;background:var(--blue2);color:var(--hw)}
+.def{margin:2px 0}
+.ex{margin:10px 0 4px;padding:8px 12px 8px 14px;border-inline-start:4px solid var(--kes);background:var(--kes2);border-radius:0 12px 12px 0}
+.ex .lab{display:block;font-size:13px;font-weight:700;color:var(--kes);letter-spacing:.02em}
+.ex q{quotes:none;font-weight:700;color:var(--ink)}
+.ex cite{display:block;font-style:normal;font-size:.8em;color:var(--mut)}
+.after{margin:6px 0 2px;color:var(--ink)}
+.txt b.q{font-weight:700;color:var(--hw)}
+.x{color:var(--kes);font-weight:700;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0}
+.foot{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:.88em}
+.foot b{display:block;font-size:13px;color:var(--mut)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{border:1px solid var(--line);background:var(--blue2);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:16px;font-weight:600;font-family:inherit;min-height:44px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font-size:16px;font-weight:600;min-height:46px}
 .btn[disabled]{opacity:.4}
-h2{font-size:20px;margin:22px 0 8px;border-bottom:2px solid var(--kes);padding-bottom:4px}
+.btn.gr{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:18px;font-weight:600;min-height:44px;color:var(--hw)}
 .list{display:grid;gap:8px}
-.w{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:start;width:100%;color:var(--ink);font:inherit;min-height:52px}
+.w{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:start;width:100%;min-height:56px}
 .w b{font-size:22px;flex:none;max-width:60%;color:var(--hw)}
 .w span{flex:1;font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .w::after{content:"›";color:var(--kes);font-size:24px;font-weight:700}
-.empty{padding:20px 4px;color:var(--mut)}
-.empty h3{color:var(--ink);font-size:22px;margin:0 0 8px}
-.recent{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.tools{display:flex;gap:6px;justify-content:flex-end;margin:0 0 8px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.hero h3{font-size:24px;margin:0 0 6px}
+.hero p{margin:0;color:var(--mut);font-size:16px}
+.day{display:block;width:100%;text-align:start;background:var(--blue);color:#fff;border:0;border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
+@media(prefers-color-scheme:dark){.day{background:#1b2f66}}
+.day small{display:block;font-size:13px;opacity:.85;font-weight:700}
+.day b{display:block;font-size:32px;line-height:1.3}
+.day span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.let{aspect-ratio:1;border:1px solid var(--line);background:var(--card);border-radius:14px;font-size:24px;font-weight:700;color:var(--hw)}
+/* bottom tabs */
+nav{position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav div{display:flex;width:100%;max-width:820px}
+nav button{flex:1;border:0;background:none;padding:8px 4px 6px;font-size:14px;font-weight:700;color:var(--mut);display:grid;justify-items:center;gap:2px;min-height:58px}
+nav button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--blue)}
+@media(prefers-color-scheme:dark){nav button.on{color:var(--hw)}}
+/* tapped-word sheet */
+.sheet{visibility:hidden;position:fixed;inset-inline:0;bottom:0;z-index:8;background:var(--card);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px #0005;padding:16px max(4vw,16px) calc(env(safe-area-inset-bottom) + 16px);max-width:820px;margin:0 auto;transform:translateY(110%);transition:transform .2s,visibility .2s}
+.sheet.on{transform:none;visibility:visible}
+.sheet b{font-size:28px;color:var(--hw)}
+.sheet p{margin:4px 0 0;font-size:18px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.shade{position:fixed;inset:0;z-index:7;background:#0005;opacity:0;pointer-events:none;transition:opacity .2s}
+.shade.on{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);background:#16181d;color:#fff;border-radius:999px;padding:8px 18px;font-size:16px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
- <div class="top"><h1>ਮਹਾਨ ਕੋਸ਼</h1><span class="sub">ਭਾਈ ਕਾਨ੍ਹ ਸਿੰਘ ਨਾਭਾ</span></div>
+ <div class="top"><button class="back" id="back" aria-label="ਪਿੱਛੇ" hidden>‹</button><h1>ਮਹਾਨ ਕੋਸ਼</h1><span class="sub">ਭਾਈ ਕਾਨ੍ਹ ਸਿੰਘ ਨਾਭਾ</span></div>
  <form id="f" role="search" autocomplete="off">
-  <input id="q" type="search" placeholder="ਸ਼ਬਦ ਲਿਖੋ…" aria-label="ਸ਼ਬਦ ਖੋਜੋ" enterkeyhint="search" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <div class="box"><input id="q" type="search" placeholder="ਸ਼ਬਦ ਲਿਖੋ…" aria-label="ਸ਼ਬਦ ਖੋਜੋ" enterkeyhint="search" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <button class="clr" id="clr" type="button" aria-label="ਮਿਟਾਓ" hidden>✕</button></div>
   <button class="go" type="submit">ਖੋਜ</button>
  </form>
 </header>
 <main>
- <div class="status" id="status">ਕੋਸ਼ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…<div class="bar"><i id="pbar"></i></div></div>
- <div class="tools" id="tools" hidden><button class="btn" id="fsm" aria-label="ਅੱਖਰ ਛੋਟੇ">ਅ−</button><button class="btn" id="fsp" aria-label="ਅੱਖਰ ਵੱਡੇ">ਅ+</button></div>
+ <div id="load"><div class="mut">ਕੋਸ਼ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…</div><div class="bar"><i id="pbar"></i></div></div>
  <div id="out"></div>
 </main>
+<nav aria-label="ਮੁੱਖ"><div>
+ <button data-tab="home"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>ਖੋਜ</button>
+ <button data-tab="let"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>ਅੱਖਰ-ਕ੍ਰਮ</button>
+ <button data-tab="sav"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>ਸਾਂਭੇ ਸ਼ਬਦ</button>
+</div></nav>
+<div class="shade" id="shade"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="ਸ਼ਬਦ ਦਾ ਅਰਥ"></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -73,118 +139,265 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const PN=n=>String(n).replace(/[0-9]/g,d=>'੦੧੨੩੪੫੬੭੮੯'[d]);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const isG=s=>/[\u0A00-\u0A7F]/.test(s);
-// exact key keeps tippi, addak and nukta (bindi counts as tippi); loose key drops them, for "similar words"
-const wkey=s=>String(s).normalize('NFD').replace(/\u0A02/g,'\u0A70').replace(/[^\u0A00-\u0A7F]/g,'');
+const D=s=>String(s).normalize('NFD');
+// three levels of key: exact (keeps tippi, addak, nukta), without nukta, and loose (today's spelling against the kosh's spelling)
+const wkey=s=>D(s).replace(/\u0A02/g,'\u0A70').replace(/[^\u0A00-\u0A7F]/g,'');
 const nk=k=>k.replace(/\u0A3C/g,'');
-const gkey=s=>String(s).normalize('NFD').replace(/[\u0A3C\u0A71\u0A70\u0A02\u0A01\u0A4D\u0A51\u0A75]/g,'').replace(/\u0A40/g,'\u0A3F').replace(/\u0A42/g,'\u0A41').replace(/[^\u0A05-\u0A65]/g,'');
+const g1=s=>D(s).replace(/[\u0A02\u0A01]/g,'\u0A70').replace(/[\u0A3C\u0A71\u0A4D\u0A51\u0A75]/g,'').replace(/\u0A40/g,'\u0A3F').replace(/\u0A42/g,'\u0A41').replace(/ਿਆ/g,'ਯਾ').replace(/ਿਅ/g,'ਯ').replace(/[^\u0A05-\u0A65\u0A70]/g,'');
+const gkey=s=>D(s).replace(/[\u0A3C\u0A71\u0A70\u0A02\u0A01\u0A4D\u0A51\u0A75]/g,'').replace(/\u0A40/g,'\u0A3F').replace(/\u0A42/g,'\u0A41').replace(/ਿਆ/g,'ਯਾ').replace(/ਿਅ/g,'ਯ').replace(/ਣ/g,'ਨ').replace(/[^\u0A05-\u0A65]/g,'');
 
 // ---- typing in English letters: Gurmukhi and the typed word are both reduced to the same rough sound key
 const CON={'ਕ':'k','ਖ':'k','ਗ':'g','ਘ':'g','ਙ':'n','ਚ':'c','ਛ':'c','ਜ':'j','ਝ':'j','ਞ':'n','ਟ':'t','ਠ':'t','ਡ':'d','ਢ':'d','ਣ':'n','ਤ':'t','ਥ':'t','ਦ':'d','ਧ':'d','ਨ':'n','ਪ':'p','ਫ':'f','ਬ':'b','ਭ':'b','ਮ':'m','ਯ':'y','ਰ':'r','ਲ':'l','ਵ':'v','ੜ':'r','ਸ':'s','ਹ':'h','ੰ':'n','ਂ':'n','ਁ':'n'};
 const VOW={'ਇ':'i','ਈ':'i','ਿ':'i','ੀ':'i','ਉ':'u','ਊ':'u','ੁ':'u','ੂ':'u','ਏ':'e','ਐ':'e','ੇ':'e','ੈ':'e','ਓ':'o','ਔ':'o','ੋ':'o','ੌ':'o'};
-function g2r(s){s=String(s).normalize('NFD');let o=/^[ਅਆ]/.test(s)?'a':'';for(const ch of s){if(CON[ch])o+=CON[ch];else if(VOW[ch])o+=VOW[ch]}return o.replace(/(.)\1+/g,'$1')}
+function g2r(s){s=D(s);let o=/^[ਅਆ]/.test(s)?'a':'';for(const ch of s){if(CON[ch])o+=CON[ch];else if(VOW[ch])o+=VOW[ch]}return o.replace(/(.)\1+/g,'$1')}
 function l2r(s){s=String(s).toLowerCase().replace(/[^a-z]/g,'');
  s=s.replace(/chh|ch/g,'c').replace(/sh/g,'s').replace(/ph/g,'f').replace(/z/g,'j').replace(/w/g,'v').replace(/q/g,'k').replace(/x/g,'ks');
  s=s.replace(/([kgcjtdpb])h/g,'$1').replace(/aa+/g,'a').replace(/ee+|ii+/g,'i').replace(/oo+|uu+/g,'u').replace(/ai|ei|ay/g,'e').replace(/au|ou/g,'o');
  return (s[0]==='a'?'a':'')+s.replace(/a/g,'').replace(/(.)\1+/g,'$1')}
+const FC={'ਕ':'k','ਖ':'kh','ਗ':'g','ਘ':'gh','ਙ':'n','ਚ':'ch','ਛ':'ch','ਜ':'j','ਝ':'jh','ਞ':'n','ਟ':'t','ਠ':'th','ਡ':'d','ਢ':'dh','ਣ':'n','ਤ':'t','ਥ':'th','ਦ':'d','ਧ':'dh','ਨ':'n','ਪ':'p','ਫ':'f','ਬ':'b','ਭ':'bh','ਮ':'m','ਯ':'y','ਰ':'r','ਲ':'l','ਵ':'v','ੜ':'r','ਸ':'s','ਹ':'h'};
+const FV={'ਾ':'aa','ਿ':'i','ੀ':'i','ੁ':'u','ੂ':'u','ੇ':'e','ੈ':'ai','ੋ':'o','ੌ':'au','ਅ':'a','ਆ':'aa','ਇ':'i','ਈ':'i','ਉ':'u','ਊ':'u','ਏ':'e','ਐ':'ai','ਓ':'o','ਔ':'au'};
+// a closer spelling in English letters, to order the words that share one sound key
+function g2f(s){s=D(s);let o='';for(let i=0;i<s.length;i++){const c=s[i];
+ if(FC[c]){o+=FC[c];if(s[i+1]==='਼')i++;const m=s[i+1];if(m&&m!=='੍'&&m!==' '&&!'ਾਿੀੁੂੇੈੋੌ'.includes(m))o+='a'}
+ else if(FV[c])o+=FV[c];else if(c==='ੰ'||c==='ਂ')o+='n'}
+ return o.replace(/(.)\1{2,}/g,'$1$1')}
+const lfine=q=>String(q).toLowerCase().replace(/[^a-z]/g,'').replace(/chh/g,'ch').replace(/sh/g,'s').replace(/ph/g,'f').replace(/z/g,'j').replace(/w/g,'v').replace(/q/g,'k').replace(/ee+|ii+/g,'i').replace(/oo+|uu+/g,'u').replace(/([^a])\1+/g,'$1');
 const skel=r=>r.replace(/[aiueoy]/g,'').replace(/(.)\1+/g,'$1');
 function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);
  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 
-// ---- entries: [headwords joined by |, meaning text]
-let E=[];const EX=new Map(),NK=new Map(),SK=new Map();let LK=[];
+// ---- entries: [headwords joined by |, meaning text, footnotes, other spellings to find it by]
+let E=[];const EX=new Map(),AX=new Map(),NK=new Map(),G1=new Map(),GK=new Map(),SK=new Map(),LET=new Map();let LK=[],DAY=[];
+const put=(m,k,v)=>{const a=m.get(k);if(a){if(a[a.length-1]!==v)a.push(v)}else m.set(k,[v])};
+const LETTERS='ੳਅੲਸਹਕਖਗਘਙਚਛਜਝਞਟਠਡਢਣਤਥਦਧਨਪਫਬਭਮਯਰਲਵੜ';
+const VG={'ਉ':'ੳ','ਊ':'ੳ','ਓ':'ੳ','ੳ':'ੳ','ਅ':'ਅ','ਆ':'ਅ','ਐ':'ਅ','ਔ':'ਅ','ਇ':'ੲ','ਈ':'ੲ','ਏ':'ੲ','ੲ':'ੲ'};
 async function loadWords(){
- const res=await fetch('words.json');if(!res.ok)throw 0;const total=18000000;
+ const res=await fetch('words.json');if(!res.ok)throw 0;const total=18200000;
  const rd=res.body.getReader();const ch=[];let n=0;
  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('#pbar').style.width=Math.min(100,n/total*100)+'%'}
  E=JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));
  const lk=[];
- E.forEach((e,i)=>{for(const h of e[0].split('|')){const k=wkey(h);if(!k)continue;
-  if(!EX.has(k))EX.set(k,[]);EX.get(k).push(i);const n2=nk(k);if(!NK.has(n2))NK.set(n2,[]);NK.get(n2).push(i);
-  const r=g2r(h),s=skel(r);if(s){if(!SK.has(s))SK.set(s,[]);SK.get(s).push([r,i,h])}
-  lk.push([gkey(h),i,h])}});
- LK=lk;
- $('#status').textContent=`${PN(E.length)} ਸ਼ਬਦ ਤਿਆਰ ਹਨ। ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ ਚੱਲਦਾ ਹੈ।`;
- $('#tools').hidden=false;run()}
+ E.forEach((e,i)=>{const hs=e[0].split('|');
+  const first=D(hs[0]).replace(/[^\u0A05-\u0A39\u0A5C\u0A72\u0A73]/g,'')[0];const L=VG[first]||first;if(L)put(LET,L,i);
+  hs.concat(e[3]?e[3].split('|'):[]).forEach((h,n)=>{const k=wkey(h);if(!k)return;
+   put(n<hs.length?EX:AX,k,i);put(NK,nk(k),i);put(G1,g1(h),i);const g=gkey(h);put(GK,g,i);
+   if(n<hs.length){const r=g2r(h),s=skel(r);if(s){if(!SK.has(s))SK.set(s,[]);SK.get(s).push([r,i,h])}lk.push([g,i,h])}});
+  if(e[1].length>120&&e[1].length<900&&e[1].includes('੨. ')&&/" \([^)]*ਮਃ/.test(e[1])&&!/\s/.test(e[0]))DAY.push(i)});
+ LK=lk;$('#load').hidden=true;route()}
 
-// ---- search
-let cur='',more=40,stack=[];
-function findG(q){const qs=wkey(q),qg=gkey(q);
- let exact=(EX.get(qs)||[]).slice();if(!exact.length)exact=(NK.get(nk(qs))||[]).slice();
- const seen=new Set(exact);let sim=[];
- const scan=(pre,base)=>{for(const [k,i,h] of LK){if(seen.has(i))continue;
-  let s=0;if(k===pre)s=base+500;else if(k.startsWith(pre))s=base-(k.length-pre.length);
-  if(s>0){seen.add(i);sim.push([s,i,h])}}};
- if(qg.length){scan(qg,500);
-  // nothing close: shorten the word from the end until something matches, so a search always shows words
-  for(let L=qg.length-1;L>=2&&sim.length<8&&!exact.length;L--)scan(qg.slice(0,L),200+L*10)}
- sim.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);return {exact,sim}}
+// ---- finding
+const has=w=>{const k=wkey(w);return !!k&&(EX.has(k)||AX.has(k)||NK.has(nk(k)))};
+// the entries for one word: exact spelling, else the kosh's own spelling of it, else the same sound
+function lookup(w){const k=wkey(w);if(!k)return {ids:[],how:''};
+ let ids=EX.get(k)||AX.get(k);if(ids)return {ids:ids.slice(),how:'exact'};
+ ids=NK.get(nk(k))||G1.get(g1(w))||GK.get(gkey(w));if(ids)return {ids:near(ids,k),how:'var'};
+ return {ids:[],how:''}}
+const headFor=(i,k)=>{const hs=E[i][0].split('|').concat(E[i][3]?E[i][3].split('|'):[]);let b=hs[0],bd=99;for(const h of hs){const d=lev(wkey(h),k);if(d<bd){bd=d;b=h}}return [b,bd]};
+const near=(ids,k)=>{const a=ids.map(i=>[headFor(i,k)[1],i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return a.filter(x=>x[0]===a[0][0]).slice(0,3).map(x=>x[1])};
+function findG(q){const r=lookup(q),qg=gkey(q),seen=new Set(r.ids);let sim=[];
+ if(qg.length){ // same beginning first, then the closest spellings
+  for(const [k,i,h] of LK){if(seen.has(i))continue;if(k.startsWith(qg)){seen.add(i);sim.push([1000-(k.length-qg.length),i,h])}}
+  if(sim.length<12&&qg.length>1){const p2=qg.slice(0,2);const far=[];
+   for(const [k,i,h] of LK){if(seen.has(i)||!k.startsWith(p2)||Math.abs(k.length-qg.length)>3)continue;const d=lev(k,qg);if(d<=Math.max(2,qg.length>>1)){seen.add(i);far.push([500-d*20-(qg.startsWith(k)?0:5),i,h])}}
+   sim=sim.concat(far)}
+  if(!sim.length&&!r.ids.length)for(let L=qg.length-1;L>=1&&sim.length<8;L--){const p=qg.slice(0,L);for(const [k,i,h] of LK){if(!seen.has(i)&&k.startsWith(p)){seen.add(i);sim.push([100+L*10-(k.length-L),i,h])}}}}
+ sim.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);return {exact:r.ids,how:r.how,sim}}
 function findR(q){const r=l2r(q),s=skel(r);const out=[];const seen=new Set();
- if(!s)return {exact:[],sim:[]};
+ if(!s)return {exact:[],how:'',sim:[]};
  const add=(list,base)=>{for(const [rk,i,h] of list){if(seen.has(i))continue;seen.add(i);out.push([base-lev(rk,r)*10-Math.abs(rk.length-r.length),i,h])}};
  add(SK.get(s)||[],1000);
  if(out.length<40)for(const [k,list] of SK){if(k!==s&&k.startsWith(s))add(list,600-(k.length-s.length)*20)}
  for(let L=s.length-1;L>=2&&out.length<8;L--){const p=s.slice(0,L);for(const [k,list] of SK)if(k.startsWith(p))add(list,300+L*10-(k.length-L)*20)}
- // same sound key: words without a long ਾ first, unless "aa" was typed
  const kan=h=>(h.match(/ਾ/g)||[]).length,aa=/aa/i.test(q);
  out.sort((a,b)=>b[0]-a[0]||(aa?0:kan(a[2])-kan(b[2]))||a[1]-b[1]);
- // the words that sound exactly like what was typed open straight away (up to three); the rest are listed
- const exact=out.filter(x=>x[0]>=1000).slice(0,3).map(x=>x[1]);
- return {exact,sim:out.filter(x=>!exact.includes(x[1]))}}
-function textHTML(t){
- let h=esc(t).replace(/&quot;([^"]{2,600}?)&quot;/g,'<span class="q">“$1”</span>');
- // "ਦੇਖੋ, ਸ਼ਬਦ" opens that word when it is in the kosh
- h=h.replace(/(ਦੇਖੋ,? )([\u0A00-\u0A7F]+)/g,(all,a,w)=>{const k=wkey(w);return EX.has(k)||NK.has(nk(k))?`${a}<button class="x" data-x="${esc(w)}">${w}</button>`:all});
- h=h.replace(/([।.)>]) (?=[੦-੯]{1,2}\. )/g,'$1\n');
- return h.split('\n').filter(x=>x.trim()).map(x=>`<p>${x}</p>`).join('')}
-function card(i,nav){const e=E[i];
- return `<section class="ent" data-i="${i}"><div class="hw">${esc(e[0].split('|').join(', '))}</div>
- <div class="txt">${textHTML(e[1])}</div>
- ${nav?`<div class="row"><button class="btn" data-go="${i-1}" ${i>0?'':'disabled'}>‹ ਪਿਛਲਾ ਸ਼ਬਦ</button><button class="btn" data-go="${i+1}" ${i<E.length-1?'':'disabled'}>ਅਗਲਾ ਸ਼ਬਦ ›</button></div>`:''}</section>`}
-const item=(i,h)=>`<button class="w" data-e="${i}"><b>${esc(h)}</b><span>${esc(E[i][1].slice(0,70))}</span></button>`;
-function home(){const rec=store.get('mk-rec',[]);
- $('#out').innerHTML=`<div class="empty"><h3>ਕਿਹੜਾ ਸ਼ਬਦ ਲੱਭਣਾ ਹੈ?</h3>
- <p>ਉੱਪਰ ਸ਼ਬਦ ਲਿਖੋ। ਮਹਾਨ ਕੋਸ਼ ਵਿਚ ਲਿਖਿਆ ਉਸ ਦਾ ਪੂਰਾ ਅਰਥ ਇੱਥੇ ਆ ਜਾਵੇਗਾ। ਗੁਰਮੁਖੀ ਵਿਚ ਲਿਖੋ, ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਅੱਖਰਾਂ ਵਿਚ (ਜਿਵੇਂ mandal)।</p>
- <p>ਬੋਲ ਕੇ ਲਿਖਣ ਲਈ ਫ਼ੋਨ ਦੇ ਕੀਬੋਰਡ ਵਾਲਾ ਮਾਈਕ ਦਬਾਓ।</p>
- ${rec.length?`<p class="meta">ਪਿਛਲੀਆਂ ਖੋਜਾਂ</p><div class="recent">${rec.map(r=>`<button class="btn" data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div>`:''}</div>`}
-function run(){stack=[];const q=cur;if(!q){home();return}
- if(!E.length){$('#out').innerHTML='<p class="empty">ਕੋਸ਼ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ, ਥੋੜ੍ਹਾ ਰੁਕੋ…</p>';return}
- const g=isG(q);const {exact,sim}=g?findG(q):findR(q);let html='';
- if(exact.length)html+=exact.map(i=>card(i,exact.length===1)).join('');
- else if(sim.length){ // no entry with exactly this spelling: open the closest word, and say so
-  const [,i,h]=sim.shift();
-  html+=`<p class="meta" style="margin:0 0 8px">“${esc(q)}” ਇਸੇ ਸ਼ਬਦ-ਜੋੜ ਨਾਲ ਨਹੀਂ ਮਿਲਿਆ। ਸਭ ਤੋਂ ਨੇੜੇ ਦਾ ਸ਼ਬਦ “${esc(h)}” ਹੈ:</p>`+card(i,true)}
- else html+=`<section class="ent"><div class="hw">${esc(q)}</div><p>ਇਹ ਸ਼ਬਦ ਮਹਾਨ ਕੋਸ਼ ਵਿਚ ਨਹੀਂ ਮਿਲਿਆ।</p></section>`;
- if(sim.length){html+=`<h2>ਮਿਲਦੇ-ਜੁਲਦੇ ਸ਼ਬਦ</h2><div class="list">${sim.slice(0,more).map(([s,i,h])=>item(i,h)).join('')}</div>`;
-  if(sim.length>more)html+=`<div class="row"><button class="btn" data-more="1">ਹੋਰ ਵੇਖੋ</button></div>`}
- if(g)html+=`<div id="inside"></div>`;
- $('#out').innerHTML=html;
- if(g&&!exact.length)inside(q);else if(g)$('#inside').innerHTML=`<div class="row"><button class="btn" data-in="1">“${esc(q)}” ਹੋਰ ਸ਼ਬਦਾਂ ਦੇ ਅਰਥਾਂ ਵਿਚ ਲੱਭੋ</button></div>`}
-function showOne(i,push=true){if(push)stack.push(window.scrollY);window.scrollTo(0,0);
- $('#out').innerHTML=`<div class="row" style="margin:0 0 12px"><button class="btn" data-back="1">‹ ਖੋਜ ਵੱਲ ਵਾਪਸ</button></div>`+card(i,true)}
-function inside(q){const n=q.trim();const out=[];for(let i=0;i<E.length&&out.length<60;i++)if(E[i][1].includes(n))out.push(i);
- const el=$('#inside');if(!el)return;
- el.innerHTML=out.length?`<h2>“${esc(n)}” ਇਨ੍ਹਾਂ ਸ਼ਬਦਾਂ ਦੇ ਅਰਥਾਂ ਵਿਚ ਆਉਂਦਾ ਹੈ</h2><div class="list">${out.map(i=>item(i,E[i][0].split('|')[0])).join('')}</div>`:''}
-$('#out').addEventListener('click',ev=>{const t=ev.target;
- const x=t.closest('[data-x]');if(x){const k=wkey(x.dataset.x);const ids=EX.get(k)||NK.get(nk(k));if(ids)showOne(ids[0]);return}
- const q=t.closest('[data-q]');if(q){$('#q').value=q.dataset.q;go();return}
- const e=t.closest('[data-e]');if(e){showOne(+e.dataset.e);return}
- const g=t.closest('[data-go]');if(g){const i=+g.dataset.go;if(i>=0&&i<E.length)showOne(i,false);return}
- if(t.closest('[data-more]')){more+=40;run();return}
- if(t.closest('[data-back]')){const y=stack[0]||0;run();window.scrollTo(0,y);return}
- if(t.closest('[data-in]')){inside(cur);return}});
-function go(){const q=$('#q').value.trim();cur=q;more=40;
- if(q){const rec=store.get('mk-rec',[]).filter(x=>x!==q);rec.unshift(q);store.set('mk-rec',rec.slice(0,12))}
- window.scrollTo(0,0);run()}
-$('#f').addEventListener('submit',ev=>{ev.preventDefault();$('#q').blur();go()});
-// results appear while typing
-let tmr;$('#q').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{cur=$('#q').value.trim();more=40;run()},350)});
+ // of the words with the same sound, the ones spelt closest to what was typed open (two at most); the rest are listed
+ const lf=lfine(q),one=x=>x.replace(/aa+/g,'a'),top=out.filter(x=>x[0]>=1000).map(x=>{const f=g2f(x[2]);return [lev(one(f),one(lf))*10+lev(f,lf),x]}).sort((a,b)=>a[0]-b[0]);
+ const exact=[];for(const [d,x] of top){if(d===top[0][0]&&exact.length<2&&!exact.includes(x[1]))exact.push(x[1])}
+ const rest=top.map(t=>t[1]).concat(out.filter(x=>x[0]<1000)).filter(x=>!exact.includes(x[1]));
+ return {exact,how:'sound',sim:rest}}
 
-// ---- letter size
+// ---- a meaning, laid out: numbered meanings, same-meaning words, examples
+const ORG={'ਸੰ':'ਸੰਸਕ੍ਰਿਤ','ਫ਼ਾ':'ਫ਼ਾਰਸੀ','ਅ਼':'ਅ਼ਰਬੀ','ਅੰ':'ਅੰਗ੍ਰੇਜ਼ੀ','ਤੁ':'ਤੁਰਕੀ','ਪ੍ਰਾ':'ਪ੍ਰਾਕ੍ਰਿਤ','ਯੂ':'ਯੂਨਾਨੀ','ਡਿੰਗ':'ਡਿੰਗਲ','ਸਿੰਧੀ':'ਸਿੰਧੀ'};
+const POS={'ਸੰਗ੍ਯਾ':'ਸੰਗ੍ਯਾ (ਨਾਂਵ)','ਵਿ':'ਵਿਸ਼ੇਸ਼ਣ','ਕ੍ਰਿ':'ਕ੍ਰਿਯਾ','ਕ੍ਰਿ. ਵਿ':'ਕ੍ਰਿਯਾ ਵਿਸ਼ੇਸ਼ਣ','ਕ੍ਰਿ.ਵਿ':'ਕ੍ਰਿਯਾ ਵਿਸ਼ੇਸ਼ਣ','ਵ੍ਯ':'ਅਵ੍ਯਯ','ਸਰਵ':'ਸਰਵਨਾਮ (ਪੜਨਾਂਵ)','ਧਾ':'ਧਾਤੁ'};
+const ORG_RE=new RegExp('^\\(?('+Object.keys(ORG).map(D).join('|')+')\\.? +');
+const POS_RE=/(^|\. ?)(ਕ੍ਰਿ\. ?ਵਿ|ਸੰਗ੍ਯਾ|ਵਿ|ਕ੍ਰਿ|ਵ੍ਯ|ਸਰਵ|ਧਾ)\.? ?- ?/;
+const SCRIPT_RE=/^((?:[\u0900-\u097F\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF\u200c\u200d\[\]\- ])+)/;
+function senses(t){const out=[];let depth=0,open=0,inq=false,qs=0,start=0,next=2,n=1;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(c==='"'){inq=!inq;qs=i;continue}
+  if(inq){ // a quote left open in the print must not swallow the meanings after it
+   if(i-qs>700||(c==='('&&/[.।]\s*$/.test(t.slice(qs,i))&&i-qs>12)||(c>='੦'&&c<='੯'&&/[)।.]\s$/.test(t.slice(i-2,i))&&t.startsWith(PN(next)+'. ',i)))inq=false;else continue}
+  if(c==='('){depth++;open=i}else if(c===')')depth=Math.max(0,depth-1);
+  if(depth&&i-open>240)depth=0;
+  if(!depth&&c>='੦'&&c<='੯'&&(i===0||/[\s।."]/.test(t[i-1]))){const lab=PN(next)+'. ';
+   if(t.startsWith(lab,i)){const s=t.slice(start,i).trim();if(s)out.push([n,s]);start=i+lab.length;n=next;next++;i=start-1}}}
+ const s=t.slice(start).trim();if(s)out.push([n,s]);return out}
+function toks(s){const out=[];const re=/"([^"]{1,900}?)"(\s*\(([^()]{1,90}(?:\([^()]*\)[^()]*)?)\))?/g;let last=0,m;
+ while((m=re.exec(s))){if(m.index>last)out.push(['t',s.slice(last,m.index)]);
+  const ex=!!m[3]||m[1].length>=24||/[।॥]/.test(m[1]);
+  if(ex)out.push(['q',m[1],m[3]||'']);else out.push(['t',m[0]]);last=re.lastIndex}
+ if(last<s.length)out.push(['t',s.slice(last)]);return out}
+// "ਦੇਖੋ, ਸ਼ਬਦ" opens that word when it is in the kosh (also two-word headwords, and a second word after ਅਤੇ)
+function seeLinks(h){return h.replace(/(ਦੇਖੋ[,.]? ?)((?:[\u0A05-\u0A7F]+ ?){1,9})/g,(all,a,rest)=>{
+ const ws=rest.match(/[\u0A05-\u0A7F]+|\s+/g)||[];let out=a,i=0,any=false;
+ while(i<ws.length){const w=ws[i];
+  if(/^\s+$/.test(w)){out+=w;i++;continue}
+  if(any&&(w==='ਅਤੇ'||w==='ਅਰ'||/^[੦-੯]+$/.test(w))){out+=w;i++;continue}
+  let hit=false;for(let L=7;L>=1;L-=2){if(i+L>ws.length)continue;const cand=ws.slice(i,i+L).join('');if(/\s$/.test(cand)||/^[੦-੯ ]+$/.test(cand))continue;
+   if(has(cand)){out+=`<button class="x" data-x="${cand}">${cand}</button>`;i+=L;hit=any=true;break}}
+  if(!hit)break}
+ return out+ws.slice(i).join('')})}
+const inline=s=>seeLinks(esc(s).replace(/&quot;([^&]{1,300}?)&quot;/g,'<b class="q">“$1”</b>')).replace(/\n+/g,'<br>');
+function gloss(g){g=g.trim();let tags='';
+ const dg=D(g),om=dg.match(ORG_RE);
+ if(om){tags+=`<span class="tag" data-o="${om[1]}">${ORG[Object.keys(ORG).find(k=>D(k)===om[1])]}</span>`;g=dg.slice(om[0].length).normalize('NFC');
+  const sm=g.match(SCRIPT_RE);if(sm&&/[\u0900-\u097F\u0600-\u06FF]/.test(sm[1])){tags+=`<span class="orig" dir="auto">${esc(sm[1].trim())}</span>`;g=g.slice(sm[0].length)}}
+ const pm=g.slice(0,70).match(POS_RE);
+ if(pm&&pm.index<=44){const pre=g.slice(0,pm.index).replace(/^[\s.\-]+|[\s.\-]+$/g,'');
+  if(!/["()]/.test(pre)){if(pre)tags+=`<span class="orig">${esc(pre)}</span>`;
+   tags+=`<span class="tag pos" data-o="${pm[2]}">${POS[pm[2].replace(/\. ?/,'. ')]||pm[2]}</span>`;g=g.slice(pm.index+pm[0].length)}}
+ g=g.trim();let body='';
+ if(g){const parts=g.replace(/[।.,]\s*$/,'').split(/\. +/).map(x=>x.trim()).filter(Boolean);
+  const short=parts.length&&parts.every(p=>p.length<=26&&p.split(/\s+/).length<=3&&!/["\n]|ਦੇਖੋ/.test(p));
+  if(short)body=`<div class="pills">${parts.map(p=>`<button class="pill${has(p)?' k':''}" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div>`;
+  else body=`<p class="def">${inline(g)}</p>`}
+ return (tags?`<div class="tags">${tags}</div>`:'')+body}
+function senseHTML(s){const tk=toks(s);let html='',buf='',first=true,lab=false;
+ const flush=()=>{if(buf.trim()){html+=first?gloss(buf):`<p class="after">${inline(buf.trim())}</p>`}first=false;buf=''};
+ for(const t of tk){if(t[0]==='t')buf+=t[1];else{flush();
+  html+=`<blockquote class="ex">${lab?'':'<span class="lab">ਉਦਾਹਰਣ</span>'}<q>“${esc(t[1]).replace(/\n+/g,'<br>')}”</q>${t[2]?`<cite>(${esc(t[2])})</cite>`:''}</blockquote>`;lab=true}}
+ flush();return html}
+function bodyHTML(e){const ss=senses(e[1]);
+ let h=`<ol class="senses">${ss.map(([n,s])=>`<li class="sense">${ss.length>1?`<span class="num">${PN(n)}</span>`:''}<div class="sb">${senseHTML(s)}</div></li>`).join('')}</ol>`;
+ if(e[2])h+=`<div class="foot"><b>ਫੁਟਨੋਟ</b>${inline(e[2])}</div>`;
+ return [h,ss.length]}
+const saved=()=>store.get('mk-sav',[]);
+function card(i,opt={}){const e=E[i];let hs=e[0].split('|');const [body,n]=bodyHTML(e);const on=saved().includes(hs[0]);
+ if(opt.head&&opt.head!==hs[0])hs=[opt.head,...hs.filter(h=>h!==opt.head)];   // the word that was asked for leads
+ let h=`<section class="ent" data-i="${i}">${opt.note?`<p class="note1">${opt.note}</p>`:''}
+ <div class="hwrow"><div class="hw">${esc(hs[0])}${hs.length>1?`<small>${esc(hs.slice(1).join(', '))}</small>`:''}</div>
+ <button class="star${on?' on':''}" data-star="${i}" aria-label="ਸਾਂਭੋ" aria-pressed="${on}">${on?'★':'☆'}</button></div>
+ ${n>1?`<div class="count">${PN(n)} ਅਰਥ</div>`:''}<div class="txt">${body}</div>`;
+ // a word that only points to another word: that word's meaning is shown right here
+ const m=e[1].length<70&&e[1].match(/^ਦੇਖੋ[,.]? ?([\u0A05-\u0A7F ]+?)[.। ]*(?:[੦-੯]+[.। ]*)?$/);
+ if(m&&!opt.nested){const r=lookup(m[1].trim());const j=r.ids[0];h+='</section>';if(r.ids.length&&j!==i){const hd=headFor(j,wkey(m[1]))[0];h+=`<h2>“${esc(hd)}” ਦਾ ਅਰਥ</h2>`+card(j,{nested:true,head:hd})}}
+ else h+='</section>';
+ return h}
+const prev1=t=>t.replace(/^[^\u0A00-\u0A7F"]+/,'').slice(0,80);
+const item=(i,h)=>`<button class="w" data-e="${i}"><b>${esc(h)}</b><span>${esc(prev1(E[i][1]))}</span></button>`;
+const more=(n,shown)=>n>shown?`<div class="row"><button class="btn gr" data-more="1">ਹੋਰ ਵੇਖੋ (${PN(n-shown)})</button></div>`:'';
+
+// ---- screens
+let cur={v:'home'},lim=40,submitted=false;
+function home(){const rec=store.get('mk-rec',[]);let day='';
+ if(DAY.length){const d=new Date(),i=DAY[(d.getFullYear()*372+d.getMonth()*31+d.getDate())*7919%DAY.length];
+  day=`<button class="day" data-e="${i}"><small>ਅੱਜ ਦਾ ਸ਼ਬਦ</small><b>${esc(E[i][0].split('|')[0])}</b><span>${esc(prev1(E[i][1]).replace(/"/g,''))}…</span></button>`}
+ $('#out').innerHTML=`<div class="hero"><h3>ਕਿਹੜਾ ਸ਼ਬਦ ਲੱਭਣਾ ਹੈ?</h3>
+ <p>ਉੱਪਰ ਸ਼ਬਦ ਲਿਖੋ, ਗੁਰਮੁਖੀ ਵਿਚ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਅੱਖਰਾਂ ਵਿਚ (ਜਿਵੇਂ mandal)। ਬੋਲ ਕੇ ਲਿਖਣ ਲਈ ਕੀਬੋਰਡ ਵਾਲਾ ਮਾਈਕ ਦਬਾਓ। ਅਰਥ ਵਿਚ ਆਏ ਕਿਸੇ ਵੀ ਸ਼ਬਦ ਨੂੰ ਛੂਹੋ ਤਾਂ ਉਸ ਦਾ ਅਰਥ ਖੁੱਲ੍ਹ ਜਾਵੇਗਾ।</p></div>
+ ${rec.length?`<h2>ਪਿਛਲੀਆਂ ਖੋਜਾਂ</h2><div class="chips">${rec.map(r=>`<button class="chip" data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div>`:''}
+ ${day?`<h2>ਗੁਰਬਾਣੀ ਵਿਚ ਆਇਆ ਸ਼ਬਦ</h2>${day}`:''}
+ ${E.length?`<p class="mut" style="margin-top:22px;text-align:center">${PN(E.length)} ਸ਼ਬਦ · ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ ਚੱਲਦਾ ਹੈ</p>`:''}`}
+function letters(){$('#out').innerHTML=`<h2>ਅੱਖਰ ਚੁਣੋ</h2><div class="grid">${[...LETTERS].filter(l=>LET.has(l)).map(l=>`<button class="let" data-l="${l}">${l}</button>`).join('')}</div>`}
+function letter(l){const ids=LET.get(l)||[];
+ $('#out').innerHTML=`<h2>“${l}” ਦੇ ਸ਼ਬਦ · ${PN(ids.length)}</h2><div class="list">${ids.slice(0,lim).map(i=>item(i,E[i][0].split('|')[0])).join('')}</div>${more(ids.length,lim)}`}
+function savedView(){const s=saved(),rec=store.get('mk-rec',[]);
+ const rows=s.map(h=>{const r=lookup(h);return r.ids.length?item(r.ids[0],h):''}).join('');
+ $('#out').innerHTML=`<h2>ਸਾਂਭੇ ਸ਼ਬਦ</h2>${rows?`<div class="list">${rows}</div>`:'<p class="mut">ਕਿਸੇ ਸ਼ਬਦ ਦੇ ਨਾਲ ਬਣੇ ☆ ਨੂੰ ਦਬਾਓ, ਉਹ ਸ਼ਬਦ ਇੱਥੇ ਸਾਂਭਿਆ ਜਾਵੇਗਾ।</p>'}
+ ${rec.length?`<h2>ਪਿਛਲੀਆਂ ਖੋਜਾਂ</h2><div class="chips">${rec.map(r=>`<button class="chip" data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div>`:''}`}
+function tools(i){return `<div class="row"><button class="btn" data-fs="-2" aria-label="ਅੱਖਰ ਛੋਟੇ">ਅ−</button><button class="btn" data-fs="2" aria-label="ਅੱਖਰ ਵੱਡੇ">ਅ+</button><button class="btn gr" data-share="${i}">ਸਾਂਝਾ ਕਰੋ</button></div>
+ <div class="row"><button class="btn gr" data-go="${i-1}" ${i>0?'':'disabled'}>‹ ਪਿਛਲਾ ਸ਼ਬਦ</button><button class="btn gr" data-go="${i+1}" ${i<E.length-1?'':'disabled'}>ਅਗਲਾ ਸ਼ਬਦ ›</button></div>`}
+// under a word: the words built on it, and the other words whose meaning is this word
+function extras(i,el){const e=E[i],hw=e[0].split('|')[0],g=gkey(hw);if(!g||!el)return;
+ const fam=[];for(const [k,j,h] of LK){if(j!==i&&k.length>g.length&&k.startsWith(g)&&D(h).startsWith(D(hw))&&!fam.some(x=>x[0]===j)){fam.push([j,h]);if(fam.length>=24)break}}
+ let html=fam.length?`<h2>“${esc(hw)}” ਤੋਂ ਬਣੇ ਸ਼ਬਦ</h2><div class="chips">${fam.map(([j,h])=>`<button class="chip" data-e="${j}">${esc(h)}</button>`).join('')}</div>`:'';
+ el.innerHTML=html;
+ setTimeout(()=>{if(!el.isConnected||hw.length<2)return;const syn=[];const w=hw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const re=new RegExp('(?:^|[-.।] )'+w+'(?:[.।]|$)');
+  for(let j=0;j<E.length&&syn.length<40;j++){if(j!==i&&E[j][1].length<1500&&E[j][1].includes(hw)&&re.test(E[j][1].split('"')[0]))syn.push(j)}
+  if(syn.length)el.insertAdjacentHTML('beforeend',`<h2>ਜਿਨ੍ਹਾਂ ਸ਼ਬਦਾਂ ਦਾ ਅਰਥ “${esc(hw)}” ਹੈ</h2><div class="chips">${syn.map(j=>`<button class="chip" data-e="${j}">${esc(E[j][0].split('|')[0])}</button>`).join('')}</div>`)},60)}
+function word(i,h){const hd=h&&lookup(h).ids.includes(i)?headFor(i,wkey(h))[0]:'';$('#out').innerHTML=card(i,{head:hd})+tools(i)+`<div id="extra"></div>`;extras(i,$('#extra'))}
+function inside(q,el){const n=q.trim();const out=[];for(let i=0;i<E.length&&out.length<60;i++)if(E[i][1].includes(n))out.push(i);
+ if(el)el.innerHTML=out.length?`<h2>“${esc(n)}” ਇਨ੍ਹਾਂ ਸ਼ਬਦਾਂ ਦੇ ਅਰਥਾਂ ਵਿਚ ਆਉਂਦਾ ਹੈ</h2><div class="list">${out.map(i=>item(i,E[i][0].split('|')[0])).join('')}</div>`:'<p class="mut">ਹੋਰ ਕਿਸੇ ਅਰਥ ਵਿਚ ਨਹੀਂ ਮਿਲਿਆ।</p>'}
+function search(q){const g=isG(q);
+ const words=g?q.trim().split(/\s+/).filter(isG):[];
+ let {exact,how,sim}=g?findG(q):findR(q);let html='';
+ if(exact.length){const k=wkey(q);
+  html+=exact.map((i,n)=>{let note='';
+   const [h]=g?headFor(i,k):[null];
+   if(n===0&&how==='var')note=`ਮਹਾਨ ਕੋਸ਼ ਵਿਚ “${esc(q)}” ਦਾ ਸ਼ਬਦ-ਜੋੜ <b>“${esc(h)}”</b> ਹੈ।`;
+   return card(i,{note,head:h})}).join('');
+  if(exact.length===1)html+=tools(exact[0])+`<div id="extra"></div>`}
+ else if(words.length>1){ // several words (a line of bani, say): each word's meaning, one after the other
+  const got=[];for(const w of words){const r=lookup(w);const i=r.ids.length?r.ids[0]:(findG(w).sim[0]||[])[1];if(i!=null&&!got.some(x=>x[1]===i))got.push([w,i,r.ids.length?r.how:'near'])}
+  html+=`<p class="note1">“${esc(q)}” ਇਕੱਠਾ ਨਹੀਂ ਮਿਲਿਆ। ਹੇਠਾਂ ਇਸ ਦੇ ਹਰ ਸ਼ਬਦ ਦਾ ਅਰਥ ਹੈ।</p>`+got.map(([w,i,hw])=>card(i,{head:headFor(i,wkey(w))[0],note:hw==='exact'?'':`“${esc(w)}” ਲਈ ਸਭ ਤੋਂ ਨੇੜੇ ਦਾ ਸ਼ਬਦ <b>“${esc(headFor(i,wkey(w))[0])}”</b>`})).join('');sim=[]}
+ else if(sim.length&&(submitted||!g)){let [,i,h]=sim.shift();if(g)h=headFor(i,wkey(q))[0];
+  html+=card(i,{head:h,note:`“${esc(q)}” ਇਸੇ ਸ਼ਬਦ-ਜੋੜ ਨਾਲ ਨਹੀਂ ਮਿਲਿਆ। ਸਭ ਤੋਂ ਨੇੜੇ ਦਾ ਸ਼ਬਦ <b>“${esc(h)}”</b> ਹੈ।`})+tools(i)}
+ else if(!sim.length)html+=`<section class="ent"><div class="hw">${esc(q)}</div><p>ਇਹ ਸ਼ਬਦ ਮਹਾਨ ਕੋਸ਼ ਵਿਚ ਨਹੀਂ ਮਿਲਿਆ।</p></section>`;
+ if(sim.length){html+=`<h2>${exact.length||submitted?'ਮਿਲਦੇ-ਜੁਲਦੇ ਸ਼ਬਦ':'ਇਹ ਸ਼ਬਦ ਚੁਣੋ'}</h2><div class="list">${sim.slice(0,lim).map(([s,i,h])=>item(i,h)).join('')}</div>${more(sim.length,lim)}`}
+ if(g)html+=`<div id="inside"><div class="row"><button class="btn gr" data-in="1">“${esc(q)}” ਹੋਰ ਸ਼ਬਦਾਂ ਦੇ ਅਰਥਾਂ ਵਿਚ ਲੱਭੋ</button></div></div>`;
+ $('#out').innerHTML=html;if(exact.length===1)extras(exact[0],$('#extra'))}
+function render(){if(!E.length&&cur.v!=='home')return;
+ const v=cur.v;$('#back').hidden=v==='home';
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===(v==='letter'?'let':v==='q'||v==='w'?'home':v)));
+ if(v==='q')search(cur.q);else if(v==='w')word(cur.i,cur.h);else if(v==='let')letters();else if(v==='letter')letter(cur.l);else if(v==='sav')savedView();else home()}
+// ---- moving between screens (the phone's own back gesture works too)
+history.scrollRestoration='manual';
+function parse(){const h=decodeURIComponent(location.hash.slice(1));
+ if(h.startsWith('q='))return {v:'q',q:h.slice(2)};if(h.startsWith('w=')){const [a,b]=h.slice(2).split('&h=');const i=+a;if(i>=0&&i<E.length)return {v:'w',i,h:b}}
+ if(h.startsWith('l='))return {v:'letter',l:h.slice(2)};if(h==='let')return {v:'let'};if(h==='sav')return {v:'sav'};return {v:'home'}}
+function route(){cur=parse();lim=cur.v==='letter'?120:40;if(cur.v!=='q'&&document.activeElement!==$('#q'))$('#q').value='';if(cur.v==='q'&&$('#q').value.trim()!==cur.q)$('#q').value=cur.q;
+ $('#clr').hidden=!$('#q').value;render();window.scrollTo(0,(history.state&&history.state.y)||0)}
+function nav(hash,rep){if(!rep)history.replaceState({y:window.scrollY},'');history[rep?'replaceState':'pushState']({y:0},'','#'+hash);submitted=false;route()}
+window.addEventListener('popstate',()=>{submitted=true;closeSheet();route()});
+$('#back').onclick=()=>{if(history.length>1)history.back();else nav('',true)};
+document.querySelector('nav').addEventListener('click',ev=>{const b=ev.target.closest('[data-tab]');if(!b)return;$('#q').value='';nav(b.dataset.tab==='home'?'':b.dataset.tab)});
+let tmr;
+function remember(q){const rec=store.get('mk-rec',[]).filter(x=>x!==q);rec.unshift(q);store.set('mk-rec',rec.slice(0,12))}
+function go(q){q=q.trim();if(!q){nav('');return}remember(q);$('#q').value=q;nav('q='+encodeURIComponent(q),cur.v==='q');submitted=true;render();window.scrollTo(0,0)}
+$('#f').addEventListener('submit',ev=>{ev.preventDefault();clearTimeout(tmr);$('#q').blur();go($('#q').value)});
+// while typing: the word opens as soon as it is a word of the kosh; otherwise the words to choose from are listed
+$('#q').addEventListener('input',()=>{$('#clr').hidden=!$('#q').value;clearTimeout(tmr);tmr=setTimeout(()=>{const q=$('#q').value.trim();
+ if(!q){if(cur.v==='q')nav('',true);return}nav('q='+encodeURIComponent(q),cur.v==='q')},400)});
+$('#clr').onclick=()=>{$('#q').value='';$('#clr').hidden=true;$('#q').focus();if(cur.v==='q')nav('',true)};
+
+// ---- taps
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600)}
 let fs=store.get('mk-fs',20);const setFs=v=>{fs=Math.max(16,Math.min(34,v));document.documentElement.style.setProperty('--fs',fs+'px');store.set('mk-fs',fs)};setFs(fs);
-$('#fsm').onclick=()=>setFs(fs-2);$('#fsp').onclick=()=>setFs(fs+2);
+function openWord(w){const r=lookup(w);if(r.ids.length)nav('w='+r.ids[0]+'&h='+encodeURIComponent(w));else go(w)}
+function closeSheet(){$('#sheet').classList.remove('on');$('#shade').classList.remove('on')}
+function sheet(w){const r=lookup(w);const el=$('#sheet');
+ if(r.ids.length){const i=r.ids[0];el.innerHTML=`<b>${esc(E[i][0].split('|')[0])}</b><p>${esc(E[i][1].slice(0,260))}</p><div class="row"><button class="btn gr" data-e="${i}" style="background:var(--blue);color:#fff;border:0">ਪੂਰਾ ਅਰਥ ਖੋਲ੍ਹੋ</button><button class="btn" data-close="1">ਬੰਦ ਕਰੋ</button></div>`}
+ else el.innerHTML=`<b>${esc(w)}</b><p class="mut">ਇਹ ਸ਼ਬਦ ਇਸੇ ਰੂਪ ਵਿਚ ਕੋਸ਼ ਵਿਚ ਨਹੀਂ ਹੈ।</p><div class="row"><button class="btn gr" data-q="${esc(w)}" style="background:var(--blue);color:#fff;border:0">ਮਿਲਦੇ-ਜੁਲਦੇ ਸ਼ਬਦ ਵੇਖੋ</button><button class="btn" data-close="1">ਬੰਦ ਕਰੋ</button></div>`;
+ el.classList.add('on');$('#shade').classList.add('on')}
+$('#shade').onclick=closeSheet;
+// the word under a tap inside a meaning
+function wordAt(x,y){let n,o;if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(!p)return '';n=p.offsetNode;o=p.offset}
+ else if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(!r)return '';n=r.startContainer;o=r.startOffset}
+ if(!n||n.nodeType!==3)return '';const t=n.textContent,ok=c=>/[\u0A01-\u0A65\u0A70-\u0A75]/.test(c||'');
+ if(!ok(t[o])&&ok(t[o-1]))o--;if(!ok(t[o]))return '';let a=o,b=o;while(a>0&&ok(t[a-1]))a--;while(b<t.length&&ok(t[b]))b++;return t.slice(a,b)}
+function click(ev){const t=ev.target;
+ if(t.closest('[data-close]')){closeSheet();return}
+ const x=t.closest('[data-x]');if(x){closeSheet();openWord(x.dataset.x);return}
+ const p=t.closest('[data-p]');if(p){openWord(p.dataset.p);return}
+ const q=t.closest('[data-q]');if(q){closeSheet();go(q.dataset.q);return}
+ const e=t.closest('[data-e]');if(e){closeSheet();nav('w='+e.dataset.e);return}
+ const l=t.closest('[data-l]');if(l){nav('l='+encodeURIComponent(l.dataset.l));return}
+ const g=t.closest('[data-go]');if(g){const i=+g.dataset.go;if(i>=0&&i<E.length)nav('w='+i,cur.v==='w');return}
+ const f=t.closest('[data-fs]');if(f){setFs(fs+(+f.dataset.fs));return}
+ const st=t.closest('[data-star]');if(st){const h=E[+st.dataset.star][0].split('|')[0];let s=saved();const on=!s.includes(h);s=on?[h,...s]:s.filter(x=>x!==h);store.set('mk-sav',s.slice(0,300));
+  st.classList.toggle('on',on);st.textContent=on?'★':'☆';st.setAttribute('aria-pressed',on);toast(on?'ਸਾਂਭ ਲਿਆ':'ਹਟਾ ਦਿੱਤਾ');return}
+ const sh=t.closest('[data-share]');if(sh){const e2=E[+sh.dataset.share];const text=e2[0].split('|').join(', ')+'\n\n'+e2[1]+'\n\n(ਮਹਾਨ ਕੋਸ਼, ਭਾਈ ਕਾਨ੍ਹ ਸਿੰਘ ਨਾਭਾ)';
+  if(navigator.share)navigator.share({text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('ਨਕਲ ਹੋ ਗਈ'),()=>{});return}
+ if(t.closest('[data-more]')){lim+=cur.v==='letter'?240:40;const y=window.scrollY;render();window.scrollTo(0,y);return}
+ if(t.closest('[data-in]')){inside(cur.q,$('#inside'));return}
+ if(t.closest('button'))return;
+ // any other word inside a meaning: its meaning comes up in a small sheet
+ if(t.closest('.txt')&&!String(window.getSelection()||'')){const w=wordAt(ev.clientX,ev.clientY);if(w&&w.length>1)sheet(w)}}
+$('#out').addEventListener('click',click);$('#sheet').addEventListener('click',click);
 
+if(location.search==='?test')window.__mk={E:()=>E,bodyHTML,senses,lookup,card};
 home();
-loadWords().catch(()=>{$('#status').textContent='ਕੋਸ਼ ਨਹੀਂ ਖੁੱਲ੍ਹਿਆ। ਇੰਟਰਨੈੱਟ ਨਾਲ ਜੋੜ ਕੇ ਫਿਰ ਖੋਲ੍ਹੋ।'});
+loadWords().catch(()=>{$('#load').innerHTML='<p class="note1">ਕੋਸ਼ ਨਹੀਂ ਖੁੱਲ੍ਹਿਆ। ਇੰਟਰਨੈੱਟ ਨਾਲ ਜੋੜ ਕੇ ਫਿਰ ਖੋਲ੍ਹੋ।</p>'});
 // offline copy; when a newer version has been saved, load it at once
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});
