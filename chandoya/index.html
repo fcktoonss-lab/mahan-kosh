@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ਚੰਦੋਆ ਸਾਹਿਬ">
+<meta name="theme-color" content="#1b2a78">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>.top{padding-top:calc(10px + env(safe-area-inset-top))!important}body{padding-bottom:env(safe-area-inset-bottom)}</style>
+<title>ਚੰਦੋਆ ਸਾਹਿਬ ਸੈੱਟ</title>
+<meta name="claude:search" content="An interactive Punjabi planner with many embroidery designs shown as picture buttons, tabs, and a 3D darbar you can rotate and zoom, fabric, embroidery and size controls, with heavy embroidered cloths, zari borders, medallions and fringes, drawn after a white marble darbar with three palangs in one row, for a full Chandoya Sahib cloth set in a Gurdwara darbar. The person sees the canopy, stage chadars, palaks, rumalas and table cover drawn together, switches between day prakash and night sukhasan, picks a set, colour, border and design for each piece, and gets an order list to copy. It looks like an illustrated darbar scene above a row of fabric swatches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta+Mahee:wght@400;600;800&family=Noto+Serif+Gurmukhi:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and respectful: a seva planner for the darbar
+   IDEA a fabric maker's swatch book laid open beside the darbar itself
+   PICTURE the darbar drawn large: chandoya, stage, three palangs, table, every cloth live
+   COLOUR royal blue ground band, kesri accent, gold zari; night scene deep indigo
+   TYPE Noto Serif Gurmukhi titles + Mukta Mahee text
+   LAYOUT laptop: scene left (sticky), choices right; phone: title, scene, choices, order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1430);--ink:light-dark(#141a2e,#eef0f7);--mute:light-dark(#545b72,#a9b0c8);--line:light-dark(#dfe2ea,#28305a);--card:light-dark(#f5f6fa,#151d40);--blue:#1b2f7a;--kesri:#e8820c;--gold:#c9a13b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Mukta Mahee","Noto Sans Gurmukhi",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif Gurmukhi",serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px)}
+h2{font-size:24px;margin-bottom:6px}
+p{margin:0}
+.top{background:var(--blue);color:#fff;padding:22px max(4vw,16px) 18px}
+.top p{color:#dfe5ff;max-width:60ch;margin-top:6px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:22px max(4vw,16px) 48px;max-width:1400px;margin:0 auto}
+.stage{position:sticky;top:12px;align-self:start}
+.fig{position:relative;aspect-ratio:1000/660;border-radius:14px;overflow:hidden;background:#1b2f7a}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn:focus-visible,.chip:focus-visible,.sw:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--kesri);outline-offset:2px}
+.btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.go{background:var(--kesri);border-color:var(--kesri);color:#1a1100}
+.zoom{margin-top:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);padding:10px 12px}.zoom svg{width:100%;height:auto;display:block}
+.vbar{margin:0 0 10px}
+#vDraw,#vPhoto{display:none}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:16px;position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0}
+.tabs button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;font-size:16px}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+section[data-tab]{display:none}section[data-tab].act{display:block}
+.ths{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.th{border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:4px 4px 6px;cursor:pointer;display:grid;gap:3px;font-size:13px;line-height:1.25;font-weight:600}
+.th img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--card);display:block}
+.th.on{border-color:var(--kesri);box-shadow:0 0 0 2px var(--kesri)}
+.th:disabled{opacity:.4}
+.flat{border:1.5px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
+.flat summary{min-height:46px;padding:10px 14px;font-weight:600;cursor:pointer}
+.flat canvas{width:100%;height:auto;display:block;border-radius:0 0 10px 10px}
+#d3cams{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#d3cams .btn{flex:none;min-height:40px;padding:6px 12px;font-size:15px}
+#d3view{display:none}.v3d #d3view{display:block}.v3d .drawonly{display:none}
+#d3box{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#eeeae0}
+.d3fail{padding:10px 12px;font-size:15px}
+.adv{display:grid;gap:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:14px}
+.adv label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.adv input[type=range]{width:100%;height:44px;accent-color:var(--kesri)}
+.adv .tg{display:flex;flex-wrap:wrap;gap:8px}
+.adv .tg label{display:flex;grid-template-columns:none;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1.5px solid var(--line);border-radius:99px;background:var(--bg);cursor:pointer}
+.adv .tg input{width:20px;height:20px;accent-color:var(--kesri)}
+#pview{display:none}.photo #pview{display:block}.photo .drawonly{display:none}
+.pvwrap{text-align:center;background:#111;border-radius:14px;padding:6px}
+.pvbox{position:relative;display:inline-block;max-width:100%;vertical-align:top}
+.pvbox img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;border-radius:10px}
+.pvbox svg{position:absolute;inset:0;width:100%;height:100%}
+.hp{fill:transparent;stroke:transparent;cursor:pointer}
+.hp.on{fill:rgba(255,176,0,.16);stroke:#ffb000;stroke-dasharray:12 8;animation:march 1s linear infinite}
+.pcap{margin-top:8px;color:var(--mute);font-size:15px}
+.pth{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
+.pth button{flex:none;border:2px solid var(--line);border-radius:10px;padding:0;background:none;cursor:pointer;height:64px;overflow:hidden}
+.pth button.on{border-color:var(--kesri)}
+.pth img{height:60px;width:auto;display:block}
+.cap{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);min-height:48px}
+.cap b{color:var(--kesri)}
+section{margin-bottom:28px}
+.hint{color:var(--mute);font-size:15px}
+.sets{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 10px}
+.set{flex:0 0 260px;scroll-snap-align:start;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card);display:grid;gap:8px}
+.set.cur{border-color:var(--kesri)}
+.thumb{height:110px;border-radius:9px;overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.set input[type=text]{width:100%;min-height:44px;font-size:16px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+select{min-height:44px;font-size:16px;padding:4px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);width:100%}
+label.up{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px dashed var(--mute);border-radius:8px;cursor:pointer;font-weight:600;font-size:15px}
+label.up input{position:absolute;width:1px;height:1px;opacity:0}
+.grp{border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--card);overflow:hidden}
+.grp.open{border-color:var(--kesri)}
+.gh{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;background:none;border:0;cursor:pointer;text-align:start}
+.dot{width:38px;height:38px;border-radius:8px;flex:none;border:3px solid}
+.gh .t{flex:1}
+.gh .t b{display:block;font-size:18px}
+.gh .t span{color:var(--mute);font-size:14px;line-height:1.3;display:block}
+.n{font-weight:800;white-space:nowrap;background:var(--blue);color:#fff;border-radius:99px;padding:2px 10px;font-size:15px}
+.gb{padding:4px 14px 14px;display:none;gap:12px}
+.grp.open .gb{display:grid}
+.lab{font-size:14px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.sws{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw.on{outline:3px solid var(--kesri);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.order{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:var(--card);font-size:14px}
+td.q{text-align:end;font-weight:800;white-space:nowrap}
+tfoot td{font-weight:800;border-bottom:0}
+textarea{width:100%;min-height:90px;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);margin-top:10px}
+.grp-g{transition:opacity .55s ease,transform .55s ease;transform-box:fill-box;transform-origin:center}
+.grp-g.hide{opacity:0;transform:translateY(-24px)}
+.sel .pc{stroke-dasharray:10 6;animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-16}}
+@media(prefers-reduced-motion:reduce){.grp-g{transition:none}.sel .pc{animation:none}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}.stage{position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0 6px;border-bottom:1px solid var(--line)}.stage .pcap,.stage .cap{display:none}#d3box{aspect-ratio:16/10;max-height:42vh;width:100%}.pvbox img{max-height:40vh}.vbar{margin-bottom:6px}.vbar .btn{min-height:38px;padding:4px 12px;font-size:15px}.tabs{position:static}.top{padding:10px 16px}.top p{display:none}h1{font-size:24px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 8px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}.stack tfoot tr{border:0}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>ਚੰਦੋਆ ਸਾਹਿਬ ਸੈੱਟ</h1>
+<p>ਪੂਰਾ ਸੈੱਟ ਜੋੜ ਕੇ ਵੇਖੋ। ਹਰ ਟੁਕੜੇ ਦਾ ਸੈੱਟ, ਰੰਗ ਤੇ ਨਮੂਨਾ ਆਪ ਚੁਣੋ। ਹੇਠਾਂ ਆਰਡਰ ਸੂਚੀ ਆਪੇ ਤਿਆਰ ਹੁੰਦੀ ਹੈ।</p>
+</header>
+<main class="wrap">
+<div class="stage">
+<div class="bar vbar"><button class="btn on" id="v3d" type="button">3D ਦਰਬਾਰ</button><button class="btn" id="vPhoto" type="button">ਅਸਲ ਫੋਟੋ</button><button class="btn" id="vDraw" type="button">ਮਿਲਾ ਕੇ ਵੇਖੋ (ਚਿੱਤਰ)</button></div>
+<div id="d3view"><div id="d3box"></div>
+<div class="bar" id="d3cams"><button class="btn" type="button" data-cam="front">ਸਾਹਮਣਿਓਂ</button><button class="btn" type="button" data-cam="under">ਚੰਦੋਆ ਹੇਠੋਂ</button><button class="btn" type="button" data-cam="jhalar">ਝਾਲਰ ਨੇੜਿਓਂ</button><button class="btn" type="button" data-cam="rumala">ਰੁਮਾਲਾ ਨੇੜਿਓਂ</button><button class="btn" type="button" data-cam="chadar">ਚਾਦਰਾਂ</button><button class="btn" type="button" data-cam="side">ਪਾਸਿਓਂ</button><button class="btn" type="button" id="d3mode">ਦਿਨ / ਰਾਤ</button></div>
+<p class="pcap">ਉਂਗਲ ਨਾਲ ਘੁਮਾਓ, ਦੋ ਉਂਗਲਾਂ ਨਾਲ ਨੇੜੇ ਜਾਂ ਦੂਰ ਕਰੋ, ਕੱਪੜੇ ਨੂੰ ਛੂਹ ਕੇ ਚੁਣੋ।</p></div>
+<div id="pview"><div class="pvwrap"><div class="pvbox"><img id="pimg" alt="ਸੈੱਟ ਦੀ ਅਸਲ ਫੋਟੋ"><svg id="phot" preserveAspectRatio="none"></svg></div></div><p class="pcap" id="pcap"></p><div class="pth" id="pth"></div></div>
+<div class="drawonly">
+<div class="fig" id="fig"><svg id="scene" viewBox="0 0 1000 660" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ਦਰਬਾਰ ਵਿੱਚ ਚੰਦੋਆ ਸਾਹਿਬ ਸੈੱਟ"></svg></div>
+<div class="bar">
+<button class="btn on" id="mDay" type="button">ਪ੍ਰਕਾਸ਼ (ਦਿਨ)</button>
+<button class="btn" id="mNight" type="button">ਸੁਖਆਸਣ (ਰਾਤ)</button>
+<button class="btn go" id="build" type="button">ਸੈੱਟ ਜੋੜ ਕੇ ਵੇਖੋ</button>
+</div>
+<div class="zoom"><div class="lab" id="zlab"></div><svg id="close" viewBox="0 0 600 300" role="img" aria-label="ਨੇੜਿਓਂ"></svg></div>
+</div>
+<div class="cap" id="cap">ਤਸਵੀਰ ਵਿੱਚ ਕਿਸੇ ਵੀ ਕੱਪੜੇ ਨੂੰ ਛੂਹੋ, ਉਸ ਦੀ ਚੋਣ ਖੁੱਲ੍ਹ ਜਾਵੇਗੀ।</div>
+</div>
+<div class="side">
+<nav class="tabs" id="tabs"><button type="button" data-go="sets">ਸੈੱਟ</button><button type="button" data-go="pieces">ਟੁਕੜੇ</button><button type="button" data-go="adv">ਚੰਦੋਆ</button><button type="button" data-go="order">ਆਰਡਰ</button></nav>
+<section data-tab="sets">
+<h2>ਪਹਿਲਾਂ ਸੈੱਟ ਚੁਣੋ</h2>
+<p class="hint">ਇਹ ਨਮੂਨੇ ਦੇ ਸੈੱਟ ਹਨ। ਹਰ ਸੈੱਟ ਉੱਤੇ ਅਸਲ ਕੱਪੜੇ ਦੀ ਫੋਟੋ ਲਗਾਓ ਤੇ ਨਾਮ ਬਦਲੋ।</p>
+<div class="sets" id="sets"></div>
+<button class="btn" id="addSet" type="button">+ ਨਵਾਂ ਸੈੱਟ</button>
+</section>
+<section data-tab="pieces">
+<h2>ਹਰ ਟੁਕੜਾ ਆਪ ਚੁਣੋ</h2>
+<p class="hint" style="margin-bottom:10px">ਕੁੱਲ 18 ਟੁਕੜੇ। ਕਿਸੇ ਇੱਕ ਨੂੰ ਖੋਲ੍ਹ ਕੇ ਬਦਲੋ।</p>
+<details id="flatd" class="flat"><summary>ਚੁਣੇ ਟੁਕੜੇ ਦਾ ਪੂਰਾ ਨਮੂਨਾ ਸਿੱਧਾ ਵੇਖੋ</summary><div id="flatbox"></div></details>
+<div id="groups"></div>
+</section>
+<section data-tab="adv">
+<h2>ਚੰਦੋਆ ਤੇ ਬਰੀਕ ਕੰਟਰੋਲ</h2>
+<p class="hint" style="margin-bottom:10px">ਇੱਥੇ ਕੁਝ ਵੀ ਬਦਲੋ, 3D ਦਰਬਾਰ ਵਿੱਚ ਨਾਲ ਦੀ ਨਾਲ ਦਿਸਦਾ ਹੈ।</p>
+<div class="adv" id="adv">
+<div><div class="lab">ਝਾਲਰ ਦਾ ਰੂਪ</div><div id="x-jsbox"></div></div>
+<label for="x-rn">ਵੱਡੇ ਬੂਟੇ ਦੇ ਆਲੇ ਦੁਆਲੇ ਛੋਟੇ ਬੂਟੇ: <span id="xv-rn"></span><input type="range" id="x-rn" min="0" max="12" step="4"></label>
+<div class="tg"><label for="x-j2"><input type="checkbox" id="x-j2">ਦੋਹਰੀ ਝਾਲਰ</label><label for="x-fr"><input type="checkbox" id="x-fr">ਅੰਦਰਲੀ ਚੌਖਟ</label><label for="x-ry"><input type="checkbox" id="x-ry">ਕਿਰਨਾਂ</label></div>
+<label for="x-bw">ਕਿਨਾਰੀ ਦੀ ਚੌੜਾਈ: <span id="xv-bw"></span><input type="range" id="x-bw" min="0.4" max="2" step="0.1"></label>
+<label for="x-ms">ਗੋਲ ਬੂਟੇ ਦਾ ਆਕਾਰ: <span id="xv-ms"></span><input type="range" id="x-ms" min="0.5" max="1.6" step="0.1"></label>
+<label for="x-den">ਕਢਾਈ ਕਿੰਨੀ ਸੰਘਣੀ: <span id="xv-den"></span><input type="range" id="x-den" min="0.6" max="2" step="0.1"></label>
+<label for="x-jl">ਝਾਲਰ ਦੀ ਲੰਬਾਈ (ਫੁੱਟ): <span id="xv-jl"></span><input type="range" id="x-jl" min="0.6" max="2.4" step="0.1"></label>
+<label for="x-cw">ਚੰਦੋਏ ਦੀ ਚੌੜਾਈ (ਫੁੱਟ): <span id="xv-cw"></span><input type="range" id="x-cw" min="10" max="20" step="0.5"></label>
+<label for="x-cd">ਚੰਦੋਏ ਦੀ ਲੰਬਾਈ (ਫੁੱਟ): <span id="xv-cd"></span><input type="range" id="x-cd" min="8" max="16" step="0.5"></label>
+<label for="x-li">ਰੌਸ਼ਨੀ: <span id="xv-li"></span><input type="range" id="x-li" min="0.4" max="1.8" step="0.1"></label>
+<div class="tg"><label for="x-tas"><input type="checkbox" id="x-tas">ਫੁੰਮਣ</label><label for="x-sh"><input type="checkbox" id="x-sh">ਸ਼ਸਤਰ ਦਿਖਾਓ</label><label for="x-rot"><input type="checkbox" id="x-rot">ਆਪੇ ਘੁੰਮੇ</label></div>
+</div>
+</section>
+<section data-tab="order">
+<h2>ਆਰਡਰ ਸੂਚੀ</h2>
+<div class="order"><table class="stack"><thead><tr><th>ਟੁਕੜਾ</th><th>ਸੈੱਟ</th><th>ਰੰਗ</th><th>ਕਿਨਾਰੀ</th><th>ਬੂਟਾ</th><th>ਨਮੂਨਾ</th><th>ਕੱਪੜਾ ਤੇ ਕੰਮ</th><th>ਗਿਣਤੀ</th></tr></thead><tbody id="obody"></tbody><tfoot><tr><td colspan="7">ਕੁੱਲ ਟੁਕੜੇ</td><td class="q" id="otot"></td></tr></tfoot></table></div>
+<p class="hint" id="osize" style="margin-top:8px"></p>
+<textarea id="note" placeholder="ਹੋਰ ਗੱਲਾਂ: ਨਾਪ, ਕੱਪੜਾ, ਕਦੋਂ ਤੱਕ ਚਾਹੀਦਾ"></textarea>
+<div class="bar"><button class="btn go" id="copy" type="button">ਆਰਡਰ ਕਾਪੀ ਕਰੋ</button><button class="btn" id="reset" type="button">ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ</button></div>
+<p class="hint" style="margin-top:8px">ਇਹ ਚੋਣ ਸਿਰਫ਼ ਇਸੇ ਫ਼ੋਨ ਵਿੱਚ ਸੰਭਾਲੀ ਜਾਂਦੀ ਹੈ।</p>
+</section>
+</div>
+</main>
+<script>
+{
+const COLORS=[["ਕੇਸਰੀ","#e8820c"],["ਸੁਰਮਈ ਨੀਲਾ","#1b2f7a"],["ਨੀਲਾ","#2f5bd0"],["ਚਿੱਟਾ","#f6f4ee"],["ਮੈਰੂਨ","#7a1626"],["ਬਸੰਤੀ","#f4c20d"],["ਗੁਲਾਬੀ","#d9517a"],["ਹਰਾ","#1f6b3a"],["ਸੁਨਹਿਰੀ","#c9a13b"],["ਚਾਂਦੀ ਰੰਗਾ","#b9bec7"],["ਜਾਮਣੀ","#4b1a63"]];
+const DESIGNS=[["sitara","ਸਿਤਾਰਾ ਬੂਟੀ"],["heavy","ਭਾਰੀ ਕਢਾਈ"],["plain","ਸਾਦਾ"],["buti","ਬੂਟੀਆਂ"],["jaal","ਜਾਲ"],["phull","ਫੁੱਲ ਕਢਾਈ"],["tare","ਤਾਰੇ"],["chhote","ਛੋਟੇ ਫੁੱਲ"],["kairijaal","ਕੈਰੀ ਜਾਲ"],["lehria","ਲਹਿਰੀਆ"],["bel","ਵੇਲ ਬੂਟਾ"],["photo","ਸੈੱਟ ਦੀ ਫੋਟੋ"]];
+const MEDS=[["kamal","ਕਮਲ"],["suraj","ਸੂਰਜ"],["tara","ਅੱਠ ਕੋਨਾ ਤਾਰਾ"],["shamsa","ਪੱਤੀਆਂ ਵਾਲਾ"],["chakkar","ਫੁੱਲ ਚੱਕਰ"]];
+const EMBS=[["none","ਸਾਦਾ"],["phull","ਫੁੱਲ"],["khanda","ਖੰਡਾ"]];
+const BORDS=[["heera","ਹੀਰਾ"],["vel","ਵੇਲ"],["kairi","ਕੈਰੀ"],["mehrab","ਮਹਿਰਾਬ"],["dohri","ਦੋਹਰੀ"]];
+const CORNS=[["med","ਚੌਥਾਈ ਬੂਟਾ"],["kairi","ਕੈਰੀ"],["guchha","ਫੁੱਲ ਗੁੱਛਾ"],["none","ਖਾਲੀ"]];
+const JSTY=[["gol","ਗੋਲ"],["nok","ਨੋਕਦਾਰ"],["sidhi","ਸਿੱਧੀ, ਧਾਗੇ ਵਾਲੀ"]];
+const STRF=["d","f","w","md","bd","cn","em"];
+const keep=v=>({f:v.f,w:v.w,md:v.md,bd:v.bd,cn:v.cn,em:v.em});
+const PALAK="ਪਲਕਾਂ";
+const FABRICS=[["velvet","ਮਖਮਲ"],["silk","ਰੇਸ਼ਮ"],["satin","ਸਾਟਿਨ"],["brocade","ਬਨਾਰਸੀ ਕਿਮਖਾਬ"]];
+const WORKS=[["zari","ਜ਼ਰਦੋਜ਼ੀ ਤੇ ਦਬਕਾ"],["gota","ਗੋਟਾ ਕਿਨਾਰੀ"],["moti","ਮੋਤੀ ਤੇ ਸਿਤਾਰਾ"]];
+const XDEF={bw:1,ms:1,den:1,jl:1.2,cw:14,cd:11,li:1,rn:0,tas:true,j2:false,fr:false,ry:false,sh:true,rot:false,js:"gol"};
+const lname=(L,k)=>(L.find(d=>d[0]===k)||L[0])[1];
+const GROUPS=[
+{k:"chandoya",name:"ਚੰਦੋਆ ਸਾਹਿਬ",d:"ਦਰਬਾਰ ਦੇ ਉੱਪਰ ਵੱਡਾ ਚੰਦੋਆ",n:1},
+{k:"chadar",name:"ਚਾਦਰਾਂ",d:"ਇੱਕ ਹੇਠਾਂ ਸ਼ਸਤਰਾਂ ਵਾਲੀ ਥਾਂ ਲਈ, ਦੂਜੀ ਪਲੰਘਾਂ ਹੇਠਲੀਆਂ ਦੋ ਪੌੜੀਆਂ ਲਈ",n:2},
+{k:"rumala",name:"ਰੁਮਾਲਾ ਸਾਹਿਬ",d:"ਗ੍ਰੰਥ ਦੇ ਉੱਪਰੋਂ ਪਹਿਲੀ ਪੌੜੀ ਦੇ ਕਿਨਾਰੇ ਤੱਕ, ਤਿੰਨੇ ਪਲੰਘਾਂ ਦੇ",n:3},
+{k:"pside",name:"ਪਾਸੇ ਦੀਆਂ "+PALAK,d:"ਪਹਿਲੇ ਤੇ ਤੀਜੇ ਪਲੰਘ ਦਾ ਹੇਠਲਾ ਹਿੱਸਾ ਪਾਸਿਓਂ ਢਕਣ ਲਈ",n:2},
+{k:"pgranth",name:"ਗ੍ਰੰਥਾਂ ਦੀਆਂ "+PALAK,d:"ਹਰ ਗ੍ਰੰਥ ਦੇ ਸ਼ੁਰੂ ਤੇ ਅੰਤ ਵਾਲੀ, ਤਿੰਨ ਗ੍ਰੰਥ × 2",n:6,mode:"day"},
+{k:"psukh",name:"ਸੁਖਆਸਣ ਦੀਆਂ "+PALAK,d:"ਰਾਤ ਨੂੰ ਸੁਖਆਸਣ ਵੇਲੇ ਦੀਆਂ ਖ਼ਾਸ ਪਲਕਾਂ",n:3,mode:"night"},
+{k:"mez",name:"ਮੇਜ਼ਪੋਸ਼",d:"ਦਰਬਾਰ ਦੇ ਮੇਜ਼ ਦਾ ਕਵਰ",n:1}];
+const SAMPLE=[{name:"ਬਸੰਤੀ ਜਾਮਣੀ (ਦਰਬਾਰ ਵਾਲਾ)",c:5,a:8,m:10,d:"buti"},{name:"ਕੇਸਰੀ ਜਾਲ (ਦੂਜਾ ਸੈੱਟ)",c:0,a:8,m:-1,d:"jaal",over:{pside:{c:2,d:"heavy"}}},{name:"ਜਾਮਣੀ ਸੁਨਹਿਰੀ (ਤੀਜਾ ਸੈੱਟ)",c:10,a:8,m:8,d:"sitara"},{name:"ਕੇਸਰੀ ਸੁਨਹਿਰੀ",c:0,a:8,m:4,d:"heavy"},{name:"ਸੁਰਮਈ ਨੀਲਾ",c:1,a:8,m:4,d:"jaal"},{name:"ਚਿੱਟਾ ਸੁਨਹਿਰੀ",c:3,a:8,m:1,d:"phull"},{name:"ਮੈਰੂਨ ਸੁਨਹਿਰੀ",c:4,a:8,m:1,d:"buti"}];
+const KEY="chandoya-set-v4";
+const R=(x1,y1,x2,y2)=>[[x1,y1],[x2,y1],[x2,y2],[x1,y2]];
+const thirds=(x1,x2,y1,y2)=>{const w=(x2-x1)/3;return [0,1,2].map(i=>["rumala",R(x1+i*w,y1,x1+(i+1)*w,y2)])};
+const PH={};
+let view="3d",pi=0,lastSet=-1;
+const fresh=()=>{/*x filled by norm*/const sets=SAMPLE.map(s=>({photo:"",...s}));const g={};GROUPS.forEach(x=>g[x.k]={s:0,c:sets[0].c,a:sets[0].a,m:sets[0].m,d:sets[0].d});return{mode:"day",cur:0,open:"chandoya",sets,g,note:""}};
+let S;
+const saved=window.claude?.hot?.data;
+try{S=(saved&&saved.sets)?saved:JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+if(!S.sets||!S.g)S=fresh();
+if(!S.np){const OLD=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILC","data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JC"];S.sets.forEach((t,i)=>{if(t.photo&&OLD.some(o=>t.photo.startsWith(o))){t.photo="";if(t.d==="photo")t.d=i===1?"jaal":"buti";if(t.over&&t.over.chandoya&&t.over.chandoya.d==="photo")delete t.over.chandoya}});Object.values(S.g).forEach(v=>{if(v.d==="photo"&&!(S.sets[v.s]&&S.sets[v.s].photo))v.d=(S.sets[v.s]&&S.sets[v.s].d)||"buti"});S.np=1}
+GROUPS.forEach(x=>{if(!S.g[x.k])S.g[x.k]={s:0,c:5,a:8,m:10,d:"sitara"};if(S.g[x.k].m==null)S.g[x.k].m=10});S.sets.forEach(t=>{if(t.m==null)t.m=10});
+const norm=()=>{S.x=Object.assign({},XDEF,S.x||{});GROUPS.forEach(x=>{const v=S.g[x.k];v.f=v.f||"velvet";v.w=v.w||"zari";v.md=v.md||"kamal";v.bd=v.bd||"heera";v.cn=v.cn||"med";v.em=v.em||"none"})};norm();
+window.claude?.hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const hex=i=>COLORS[i]?COLORS[i][1]:"#888";
+const cname=i=>i<0?"ਕੋਈ ਨਹੀਂ":COLORS[i]?COLORS[i][0]:"";
+const mhex=g=>g.m>=0?hex(g.m):mix(hex(g.c),"#000000",.3);
+const dname=k=>(DESIGNS.find(d=>d[0]===k)||DESIGNS[0])[1];
+const photoOf=k=>{const g=S.g[k];const s=S.sets[g.s];return s&&s.photo?s.photo:""};
+
+const mix=(h1,h2,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=p(h1),y=p(h2);return "#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")};
+const BW={chandoya:20,chadar:11,rumala:10,pside:5,pgranth:4,psukh:7,mez:7};
+function motif(d,b,a,dk,lt){
+ const damask=`<path d="M50 4L96 50L50 96L4 50Z" fill="${lt}" opacity=".16"/><path d="M50 18L82 50L50 82L18 50Z" fill="none" stroke="${lt}" stroke-width="1.5" opacity=".25"/>`;
+ const seq=[[12,14],[88,20],[20,86],[84,84],[50,8],[8,50],[92,52],[50,92]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="${a}"/><circle cx="${x-.6}" cy="${y-.6}" r=".8" fill="#fff" opacity=".7"/>`).join("");
+ const pais=(tx,ty,sc,rot)=>`<g transform="translate(${tx} ${ty}) rotate(${rot}) scale(${sc})"><path d="M-2 -26C16 -28 26 -10 20 6C14 22 -8 24 -14 10C-20 -2 -10 -12 0 -8C8 -4 4 6 -2 4" fill="${a}" stroke="${dk}" stroke-width="2"/><circle cx="4" cy="8" r="5" fill="${dk}"/><circle cx="4" cy="8" r="2.4" fill="${lt}"/><path d="M-2 -26C-6 -34 -2 -40 4 -42" stroke="${a}" stroke-width="2.4" fill="none"/></g>`;
+ const ros=(cx,cy,r,n=8)=>{let p="";for(let i=0;i<n;i++)p+=`<ellipse cx="${cx}" cy="${cy-r*.55}" rx="${r*.22}" ry="${r*.48}" transform="rotate(${i*360/n} ${cx} ${cy})"/>`;let q="";for(let i=0;i<n;i++)q+=`<ellipse cx="${cx}" cy="${cy-r*.32}" rx="${r*.12}" ry="${r*.26}" transform="rotate(${i*360/n+180/n} ${cx} ${cy})"/>`;return `<g fill="${a}" stroke="${dk}" stroke-width="1">${p}</g><g fill="${lt}">${q}</g><circle cx="${cx}" cy="${cy}" r="${r*.2}" fill="${dk}" stroke="${a}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r*.08}" fill="${a}"/>`};
+ const jaal=`<path d="M0 0L50 50L0 100M100 0L50 50L100 100M50 0L0 50L50 100M50 0L100 50L50 100" fill="none" stroke="${a}" stroke-width="2.4"/><path d="M0 6L44 50L0 94M100 6L56 50L100 94" fill="none" stroke="${a}" stroke-width="1" opacity=".7"/>`+[[0,0],[100,0],[0,100],[100,100],[50,0],[50,100],[0,50],[100,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${a}" stroke="${dk}" stroke-width="1"/>`).join("");
+ if(d==="sitara"){const star=(x,y,r)=>{let p="";for(let i=0;i<8;i++)p+=`<path d="M${x} ${y}L${x} ${y-r}" transform="rotate(${i*45} ${x} ${y})"/>`;return `<g stroke="${a}" stroke-width="${r*.16}" stroke-linecap="round">${p}</g><circle cx="${x}" cy="${y}" r="${r*.3}" fill="${a}"/><circle cx="${x}" cy="${y}" r="${r*.12}" fill="${dk}"/>`};const ring=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="${lt}" stroke="${a}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="2" fill="${dk}"/>`;return star(25,25,15)+star(75,75,15)+ring(75,25)+ring(25,75)+[[50,10],[10,50],[90,50],[50,90],[50,50],[38,62],[62,38]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="${a}"/>`).join("")}
+ if(d==="plain")return `<path d="M0 0L100 100M100 0L0 100" stroke="${lt}" stroke-width=".8" opacity=".18"/>`+[[25,25],[75,75]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="${a}"/>`).join("");
+ if(d==="buti")return damask+pais(50,52,1,0)+pais(0,0,.6,180)+pais(100,0,.6,180)+pais(0,100,.6,180)+pais(100,100,.6,180)+seq;
+ if(d==="jaal")return damask+jaal+ros(50,50,22,6)+seq;
+ if(d==="phull")return damask+ros(50,50,40,8)+[[0,0],[100,0],[0,100],[100,100]].map(([x,y])=>ros(x,y,22,6)).join("")+seq;
+ return damask+jaal+ros(50,50,30,8)+[[0,50],[100,50],[50,0],[50,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="${a}" stroke="${dk}"/><circle cx="${x}" cy="${y}" r="3" fill="${lt}"/>`).join("")+seq;
+}
+function pattern(k,pre="",sc=1){
+ const g=S.g[k],b=hex(g.c),a=hex(g.a),dk=mix(b,"#000000",.45),lt=mix(b,"#ffffff",.55);
+ const z=(k==="chandoya"?58:k==="pgranth"?16:k==="pside"?20:36)*sc,bw=BW[k]*sc,t=bw*1.25;
+ let body;
+ if(g.d==="photo"&&photoOf(k))body=`<pattern id="${pre}pt-${k}" patternUnits="userSpaceOnUse" width="${220*sc}" height="${220*sc}"><image href="${esc(photoOf(k))}" width="${220*sc}" height="${220*sc}" preserveAspectRatio="xMidYMid slice"/></pattern>`;
+ else body=`<pattern id="${pre}pt-${k}" patternUnits="userSpaceOnUse" width="${z}" height="${z}"><rect width="${z}" height="${z}" fill="${b}"/><g transform="scale(${z/100})">${motif(g.d,b,a,dk,lt)}</g></pattern>`;
+ const bd=`<pattern id="${pre}bd-${k}" patternUnits="userSpaceOnUse" width="${t}" height="${t}"><rect width="${t}" height="${t}" fill="${dk}"/><g transform="scale(${t/100})"><path d="M50 14L86 50L50 86L14 50Z" fill="${a}"/><path d="M50 34L66 50L50 66L34 50Z" fill="${lt}"/><circle cx="0" cy="0" r="12" fill="${a}"/><circle cx="100" cy="0" r="12" fill="${a}"/><circle cx="0" cy="100" r="12" fill="${a}"/><circle cx="100" cy="100" r="12" fill="${a}"/><circle cx="50" cy="50" r="5" fill="${dk}"/></g></pattern>`;
+ return body+bd;
+}
+let cid=0;
+function medal(k,cx,cy,r,sq=1){const g=S.g[k];if(g.m<0)return "";const b=hex(g.c),a=g.a===g.m?mix(hex(g.c),"#000000",.15):hex(g.a),mc=hex(g.m),dk=mix(mc,"#000000",.2),lt=mix(mc,"#ffffff",.25);let p="",q="",dots="",sc="";for(let i=0;i<12;i++)sc+=`<circle cx="${cx}" cy="${cy-r*.9}" r="${r*.26}" transform="rotate(${i*30} ${cx} ${cy})"/>`;
+ for(let i=0;i<16;i++){p+=`<ellipse cx="${cx}" cy="${cy-r*.62}" rx="${r*.13}" ry="${r*.3}" transform="rotate(${i*22.5} ${cx} ${cy})"/>`;dots+=`<circle cx="${cx}" cy="${cy-r*1.08}" r="${r*.05}" transform="rotate(${i*22.5+11.25} ${cx} ${cy})"/>`}
+ for(let i=0;i<8;i++)q+=`<ellipse cx="${cx}" cy="${cy-r*.3}" rx="${r*.1}" ry="${r*.2}" transform="rotate(${i*45+22.5} ${cx} ${cy})"/>`;
+ return `<g pointer-events="none" transform="translate(${cx} ${cy}) scale(1 ${sq}) translate(${-cx} ${-cy})"><g fill="${mc}" stroke="${a}" stroke-width="${Math.max(1.2,r*.05)}">${sc}</g><circle cx="${cx}" cy="${cy}" r="${r*.92}" fill="${mc}"/><circle cx="${cx}" cy="${cy}" r="${r*.86}" fill="none" stroke="${a}" stroke-width="${r*.03}" stroke-dasharray="${r*.06} ${r*.05}"/><g fill="${a}">${dots}</g><g fill="${a}" stroke="${dk}" stroke-width="${r*.02}">${p}</g><circle cx="${cx}" cy="${cy}" r="${r*.42}" fill="${dk}" stroke="${a}" stroke-width="${r*.05}"/><g fill="${a}" opacity=".85">${q}</g><circle cx="${cx}" cy="${cy}" r="${r*.12}" fill="${a}"/></g>`}
+function fringe(k,x1,x2,y,len=12,step=8,useM){const a=useM&&S.g[k].m>=0?hex(S.g[k].m):hex(S.g[k].a),dk=mix(hex(S.g[k].c),"#000000",.4);let t="";for(let x=x1;x<=x2;x+=step)t+=`<path d="M${x} ${y}v${len*.55}" stroke="${a}" stroke-width="1.6"/><circle cx="${x}" cy="${y+len*.6}" r="${len*.17}" fill="${a}" stroke="${dk}" stroke-width=".6"/><path d="M${x-len*.15} ${y+len*.7}L${x} ${y+len}L${x+len*.15} ${y+len*.7}Z" fill="${a}"/>`;return `<g pointer-events="none">${t}</g>`}
+function piece(k,d,o={},pre="",sc=1){const id=pre+"c"+(cid++),a=hex(S.g[k].a),bw=BW[k]*sc;
+ return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="url(#${pre}pt-${k})"/><g clip-path="url(#${id})" pointer-events="none"><path d="${d}" fill="none" stroke="${a}" stroke-width="${2*bw+6*sc}"/><path d="${d}" fill="none" stroke="url(#${pre}bd-${k})" stroke-width="${2*bw}"/></g>${o.med?medal(k,...o.med):""}<path d="${d}" fill="url(#sheen)" pointer-events="none"/><path d="${d}" fill="url(#folds)" pointer-events="none"/><path class="pc" d="${d}" fill="transparent" stroke="${a}" stroke-width="${3*sc}" stroke-linejoin="round"/>${o.fr?fringe(k,...o.fr):""}`}
+const PX=[330,500,670];
+
+function scene(){
+ const night=S.mode==="night";
+ cid=0;let s=`<defs>${GROUPS.map(x=>pattern(x.k)).join("")}
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?"#0b1030":"#ffffff"}"/><stop offset="1" stop-color="${night?"#1a2250":"#ece8de"}"/></linearGradient>
+ <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?"#141a3c":"#d8c6a4"}"/><stop offset="1" stop-color="${night?"#0a0e26":"#bfa77d"}"/></linearGradient>
+ <pattern id="folds" patternUnits="userSpaceOnUse" width="34" height="10"><rect width="17" height="10" fill="#fff" opacity=".07"/><rect x="17" width="17" height="10" fill="#000" opacity=".08"/></pattern>
+ <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1000" height="660" fill="url(#wall)"/><rect y="560" width="1000" height="100" fill="url(#fl)"/>
+ <path d="M300 430V210Q300 150 500 138Q700 150 700 210V430Z" fill="${night?"#121a44":"#ebe5d6"}" stroke="#c9a13b" stroke-width="3"/>
+ ${[150,824].map(x=>`<rect x="${x}" y="0" width="26" height="430" fill="${night?"#1c2552":"#ffffff"}" stroke="#c9a13b" stroke-width="2"/><path d="M${x+13} 40V400" stroke="#c9a13b" stroke-width="1" stroke-dasharray="4 8"/>`).join("")}
+ <rect x="150" y="0" width="700" height="18" fill="${night?"#1c2552":"#ffffff"}" stroke="#c9a13b" stroke-width="2"/>
+ <path d="M455 574H545L585 660H415Z" fill="#8f2230"/><path d="M465 574L430 660M535 574L570 660" stroke="#c9a13b" stroke-width="2"/>`;
+ if(night)s+=`<circle cx="500" cy="330" r="300" fill="url(#glow)"/>`;
+
+ // chandoya
+ {const C=S.g.chandoya,cb=hex(C.c),cm=mhex(C),ca=hex(C.a);let jh="";for(let x=250;x<750;x+=20)jh+=`A10 10 0 0 0 ${x+20} 190 `;
+ let sc2="";for(let x=750;x>250;x-=20)sc2+=`A10 10 0 0 1 ${x-20} 190 `;
+ const front=`M250 164H750V190 ${sc2}Z`;
+ const side=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}V${y2+16}L${x1} ${y1+16}Z" fill="${cm}"/><path d="M${x1} ${y1+14}L${x2} ${y2+14}V${y2+40}L${x1} ${y1+52}Z" fill="${cb}"/><path d="M${x1} ${y1+14}L${x2} ${y2+14}V${y2+40}L${x1} ${y1+52}Z" fill="url(#folds)"/><path d="M${x1} ${y1+52}L${x2} ${y2+40}" stroke="${ca}" stroke-width="3"/>`;
+ s+=g("chandoya",piece("chandoya","M40 4H960L750 150H250Z",{med:[500,74,80,.42]})+`<g pointer-events="none">${side(40,4,250,150)}${side(960,4,750,150)}<path d="M250 150H750V166H250Z" fill="${cm}"/><path d="M250 158H750" stroke="${ca}" stroke-width="2" stroke-dasharray="6 4"/><path d="${front}" fill="${cb}"/><path d="${front}" fill="url(#folds)"/><path d="${front}" fill="url(#sheen)"/><path d="M250 166H750" stroke="${ca}" stroke-width="3"/></g>`+tassels());}
+ // stage + chadars
+ s+=`<rect x="100" y="562" width="800" height="12" fill="${night?"#2a2f55":"#f4f2ec"}" stroke="#c9a13b"/>`;
+ {const st="M232 434H768L776 453H792L802 478H198L208 453H224Z",gr="M198 478H802L900 562H100Z";
+ const sh=[];for(let x=230;x<=770;x+=27)sh.push(`<circle cx="${x}" cy="492" r="10" fill="none" stroke="#c9ccd3" stroke-width="3"/>`);
+ const dhal=x=>`<circle cx="${x}" cy="508" r="17" fill="#3a2a22" stroke="#b9bec7" stroke-width="2"/>${[[-6,-6],[6,-6],[-6,6],[6,6]].map(([a,b])=>`<circle cx="${x+a}" cy="${508+b}" r="2.4" fill="#d9c28a"/>`).join("")}`;
+ let ar="";for(let i=0;i<9;i++){const x=300+i*50;ar+=`<path d="M${x} 556L${x+(i-4)*6} 524" stroke="#c9ccd3" stroke-width="2.4"/><path d="M${x+(i-4)*6-4} 528L${x+(i-4)*6} 518L${x+(i-4)*6+4} 528Z" fill="#c9ccd3"/>`}
+ s+=g("chadar",piece("chadar",gr,{med:[500,520,30,.5],fr:[106,894,562,12,8,true]})+`<g pointer-events="none">${sh.join("")}${dhal(330)}${dhal(670)}${ar}<rect x="494" y="500" width="12" height="40" rx="3" fill="#c9ccd3"/></g>`+piece("chadar",st,{med:[500,457,10]})+`<path d="M208 453H792" stroke="#000" stroke-opacity=".25" stroke-width="2" pointer-events="none"/>`);}
+ // chaur sahib
+ [PX[0]-124,PX[2]+124].forEach(x=>{s+=`<g pointer-events="none"><rect x="${x-3}" y="322" width="6" height="78" fill="#7a4a1e"/><ellipse cx="${x}" cy="310" rx="18" ry="22" fill="#f6f4ee"/><ellipse cx="${x-5}" cy="303" rx="8" ry="12" fill="#fff"/><path d="M${x-14} 320Q${x} 338 ${x+14} 320" stroke="#d9d4c7" fill="none" stroke-width="2"/></g>`});
+ // carved palang ends peeking at both sides
+ [PX[0]-92,PX[2]+86].forEach(x=>{s+=`<g pointer-events="none"><rect x="${x}" y="334" width="6" height="66" fill="#6e451f"/><circle cx="${x+3}" cy="332" r="5" fill="#8a5a2b"/></g>`});
+ s+=`<path d="M226 400H774L780 434H220Z" fill="${night?"#2a3260":"#f7f5ef"}" stroke="#c9a13b" stroke-width="1.5"/>`;
+ const RUM=c=>`M${c-86} 334L${c-64} 330C${c-58} 298 ${c+58} 298 ${c+64} 330L${c+86} 334V400L${c+88} 432H${c-88}L${c-86} 400Z`;
+ s+=g("rumala",PX.map(c=>piece("rumala",RUM(c),{med:[c,367,36,.8],fr:[c-84,c+84,432,9,7]})+`<path d="M${c-86} 400H${c+86}" stroke="#000" stroke-opacity=".3" stroke-width="2" pointer-events="none"/><path d="M${c-88} 402H${c+88}V432H${c-88}Z" fill="#fff" opacity=".08" pointer-events="none"/><path d="M${c-86} 345Q${c} 352 ${c+86} 345" stroke="#000" stroke-opacity=".18" stroke-width="2" fill="none" pointer-events="none"/>`).join(""));
+ s+=g("pside",piece("pside",`M${PX[0]-109} 334H${PX[0]-87}V400H${PX[0]-113}Z`,{fr:[PX[0]-111,PX[0]-89,400,8,5]})+piece("pside",`M${PX[2]+87} 334H${PX[2]+109}L${PX[2]+113} 400H${PX[2]+87}Z`,{fr:[PX[2]+89,PX[2]+111,400,8,5]}));
+ s+=g("pgranth",night?"":PX.map(c=>piece("pgranth",`M${c-84} 316Q${c-84} 310 ${c-78} 310H${c-66}Q${c-60} 310 ${c-60} 316V334H${c-84}Z`)+piece("pgranth",`M${c+60} 316Q${c+60} 310 ${c+66} 310H${c+78}Q${c+84} 310 ${c+84} 316V334H${c+60}Z`)).join(""),!night);
+ s+=g("psukh",night?PX.map(c=>piece("psukh",`M${c-70} 336V306Q${c-70} 284 ${c-44} 284H${c+44}Q${c+70} 284 ${c+70} 306V336Z`,{med:[c,310,15]})).join(""):"",night);
+ // table
+ s+=`<g pointer-events="none"><rect x="20" y="500" width="8" height="90" fill="#6e451f"/><rect x="110" y="500" width="8" height="90" fill="#6e451f"/></g>`;
+ s+=g("mez",piece("mez","M14 450H124L130 500Q99 508 69 500Q38 508 8 500Z",{med:[69,474,14],fr:[10,128,502,9,6]}));
+ $("scene").innerHTML=s;
+ if(building>=0)applyReveal();
+}
+function tassels(){let t="";for(let x=260;x<750;x+=20)t+=`<path d="M${x} 190v6" stroke="${hex(S.g.chandoya.a)}" stroke-width="2"/><circle cx="${x}" cy="199" r="3" fill="${hex(S.g.chandoya.a)}" stroke="${mix(hex(S.g.chandoya.c),"#000000",.4)}"/><path d="M${x-2.5} 201L${x} 210L${x+2.5} 201Z" fill="${hex(S.g.chandoya.a)}"/>`;return `<g pointer-events="none">${t}</g>`}
+function g(k,inner,show=true){if(!show||!inner)return"";return `<g class="grp-g${S.open===k?" sel":""}" data-g="${k}" style="cursor:pointer">${inner}</g>`}
+
+function setsUI(){
+ $("sets").innerHTML=S.sets.map((t,i)=>`<div class="set${S.cur===i?" cur":""}">
+ <div class="thumb" style="background:${hex(t.c)};border:4px solid ${hex(t.a)}">${t.photo?`<img alt="" src="${esc(t.photo)}">`:""}</div>
+ <input type="text" id="sn${i}" data-i="${i}" value="${esc(t.name)}" aria-label="ਸੈੱਟ ਦਾ ਨਾਮ">
+ <div class="row2" style="grid-template-columns:1fr 1fr 1fr"><select id="sc${i}" data-i="${i}" data-f="c" aria-label="ਰੰਗ">${COLORS.map((c,j)=>`<option value="${j}"${t.c===j?" selected":""}>${c[0]}</option>`).join("")}</select><select id="sa${i}" data-i="${i}" data-f="a" aria-label="ਕਿਨਾਰੀ">${COLORS.map((c,j)=>`<option value="${j}"${t.a===j?" selected":""}>${c[0]}</option>`).join("")}</select><select id="sm${i}" data-i="${i}" data-f="m" aria-label="ਬੂਟਾ"><option value="-1"${t.m<0?" selected":""}>ਬੂਟਾ ਨਹੀਂ</option>${COLORS.map((c,j)=>`<option value="${j}"${t.m===j?" selected":""}>${c[0]}</option>`).join("")}</select></div>
+ <label class="up">${t.photo?"ਫੋਟੋ ਬਦਲੋ":"ਫੋਟੋ ਲਗਾਓ"}<input type="file" accept="image/*" data-i="${i}"></label>
+ <button class="btn${S.cur===i?" on":""}" type="button" data-apply="${i}">ਸਾਰੇ ਟੁਕੜਿਆਂ 'ਤੇ ਲਗਾਓ</button></div>`).join("");
+}
+const TH=(kind,val,k)=>window.CH3&&window.CH3.thumb?window.CH3.thumb(kind,val,k):"";
+const pick=(L,f,kind,k,cur,dis)=>`<div class="ths">${L.map(d=>`<button type="button" class="th${cur===d[0]?" on":""}" data-k="${k}" data-f="${f}" data-v="${d[0]}"${dis&&dis(d[0])?" disabled":""}><img alt="" src="${TH(kind,d[0],k)}"><span>${d[1]}</span></button>`).join("")}</div>`;
+const sws=(k,f,cur)=>COLORS.map((c,j)=>`<button type="button" class="sw${cur===j?" on":""}" style="background:${c[1]}" data-k="${k}" data-f="${f}" data-v="${j}" aria-label="${c[0]}"></button>`).join("");
+function groupsUI(){
+ $("groups").innerHTML=GROUPS.map(x=>{const v=S.g[x.k],open=S.open===x.k,k=x.k;
+ return `<div class="grp${open?" open":""}"><button class="gh" type="button" data-open="${k}" aria-expanded="${open}"><span class="dot" style="background:${hex(v.c)};border-color:${hex(v.a)}"></span><span class="t"><b>${x.name}</b><span>${x.d}</span></span><span class="n">× ${x.n}</span></button>
+ ${open?`<div class="gb"><div><div class="lab">ਸੈੱਟ</div><select data-k="${k}" data-f="s" id="gs-${k}">${S.sets.map((t,i)=>`<option value="${i}"${v.s===i?" selected":""}>${esc(t.name)}</option>`).join("")}</select></div>
+ <div><div class="lab">ਰੰਗ: ${cname(v.c)}</div><div class="sws">${sws(k,"c",v.c)}</div></div>
+ <div><div class="lab">ਕਿਨਾਰੀ ਤੇ ਕਢਾਈ ਦਾ ਰੰਗ: ${cname(v.a)}</div><div class="sws">${sws(k,"a",v.a)}</div></div>
+ <div><div class="lab">ਗੋਲ ਬੂਟੇ ਤੇ ਝਾਲਰ ਦਾ ਰੰਗ: ${cname(v.m)}</div><div class="sws">${sws(k,"m",v.m)}<button type="button" class="chip${v.m<0?" on":""}" data-k="${k}" data-f="m" data-v="-1">ਬੂਟਾ ਨਹੀਂ</button></div></div>
+ <div><div class="lab">ਜ਼ਮੀਨ ਦਾ ਨਮੂਨਾ: ${dname(v.d)}</div>${pick(DESIGNS,"d","d",k,v.d,d=>d==="photo"&&!S.sets[v.s]?.photo)}</div>
+ <div><div class="lab">ਗੋਲ ਬੂਟੇ ਦਾ ਰੂਪ: ${lname(MEDS,v.md)}</div>${pick(MEDS,"md","md",k,v.md)}</div>
+ ${k==="chandoya"?`<div><div class="lab">ਵਿਚਕਾਰਲਾ ਨਿਸ਼ਾਨ: ${lname(EMBS,v.em)}</div>${pick(EMBS,"em","em",k,v.em)}</div>`:""}
+ <div><div class="lab">ਕਿਨਾਰੀ ਦਾ ਨਮੂਨਾ: ${lname(BORDS,v.bd)}</div>${pick(BORDS,"bd","bd",k,v.bd)}</div>
+ ${k==="chandoya"||k==="chadar"?`<div><div class="lab">ਕੋਨਿਆਂ ਦਾ ਨਮੂਨਾ: ${lname(CORNS,v.cn)}</div>${pick(CORNS,"cn","cn",k,v.cn)}</div>`:""}
+ <div><div class="lab">ਕੱਪੜਾ</div><div class="chips">${FABRICS.map(d=>`<button type="button" class="chip${v.f===d[0]?" on":""}" data-k="${k}" data-f="f" data-v="${d[0]}">${d[1]}</button>`).join("")}</div></div>
+ <div><div class="lab">ਕੰਮ</div><div class="chips">${WORKS.map(d=>`<button type="button" class="chip${v.w===d[0]?" on":""}" data-k="${k}" data-f="w" data-v="${d[0]}">${d[1]}</button>`).join("")}</div></div></div>`:""}</div>`}).join("");
+}
+function orderUI(){
+ let tot=0;
+ $("obody").innerHTML=GROUPS.map(x=>{const v=S.g[x.k];tot+=x.n;return `<tr><td data-l="ਟੁਕੜਾ"><b>${x.name}</b></td><td data-l="ਸੈੱਟ">${esc(S.sets[v.s]?.name||"")}</td><td data-l="ਰੰਗ">${cname(v.c)}</td><td data-l="ਕਿਨਾਰੀ">${cname(v.a)}</td><td data-l="ਬੂਟਾ">${cname(v.m)}</td><td data-l="ਨਮੂਨਾ">${dname(v.d)}; ਬੂਟਾ ${lname(MEDS,v.md)}; ਕਿਨਾਰੀ ${lname(BORDS,v.bd)}</td><td data-l="ਕੱਪੜਾ ਤੇ ਕੰਮ">${lname(FABRICS,v.f)}, ${lname(WORKS,v.w)}</td><td class="q" data-l="ਗਿਣਤੀ">${x.n}</td></tr>`}).join("");
+ $("otot").textContent=tot;$("osize").textContent=`ਚੰਦੋਏ ਦਾ ਅੰਦਾਜ਼ਨ ਨਾਪ: ${S.x.cw} × ${S.x.cd} ਫੁੱਟ, ਝਾਲਰ ${S.x.jl} ਫੁੱਟ (${lname(JSTY,S.x.js)}${S.x.j2?", ਦੋਹਰੀ":""})। ਪੱਕਾ ਨਾਪ ਦਰਬਾਰ ਵਿੱਚ ਲੈ ਕੇ ਲਿਖੋ।`;
+ if(document.activeElement!==$("note"))$("note").value=S.note||"";
+}
+function closeup(){const k=S.open||"chandoya",x=GROUPS.find(y=>y.k===k);$("zlab").textContent="ਨੇੜਿਓਂ ਵੇਖੋ: "+x.name+" (ਕਢਾਈ ਤੇ ਕਿਨਾਰੀ)";
+ const big=k==="pgranth"||k==="pside"?3:k==="chandoya"?1.3:1.8;let sc2="";for(let X=560;X>40;X-=26)sc2+=`A13 13 0 0 1 ${X-26} 250 `;
+ const d=k==="chandoya"||k==="rumala"||k==="mez"?`M40 20H560V250 ${sc2}Z`:"M40 20H560V270H40Z";
+ cid=0;$("close").innerHTML=`<defs>${pattern(k,"z",big)}</defs><rect width="600" height="300" fill="${S.mode==="night"?"#0d1430":"#f3efe6"}"/>`+piece(k,d,{med:[300,135,big*42],fr:d.includes("A")?[40,560,252,26,13]:null},"z",big)}
+function caption(){const x=GROUPS.find(y=>y.k===S.open);$("cap").innerHTML=x?`ਚੁਣਿਆ: <b>${x.name}</b> (${x.n}) · ${esc(S.sets[S.g[x.k].s]?.name||"")} · ${cname(S.g[x.k].c)}`:""}
+function modeUI(){$("mDay").classList.toggle("on",S.mode==="day");$("mNight").classList.toggle("on",S.mode==="night")}
+function photoUI(){document.body.classList.toggle("photo",view==="photo");document.body.classList.toggle("v3d",view==="3d");$("v3d").classList.toggle("on",view==="3d");$("vPhoto").classList.toggle("on",view==="photo");$("vDraw").classList.toggle("on",view==="draw");if(view!=="photo")return;
+ const si=S.open?S.g[S.open].s:S.cur,set=S.sets[si];let list=(PH[si]||[]).slice();if(set&&set.photo&&!PH[si])list.push({src:set.photo,w:1,h:1,cap:"ਤੁਹਾਡੀ ਲਗਾਈ ਫੋਟੋ",hot:[]});
+ if(si!==lastSet){pi=0;lastSet=si}if(pi>=list.length)pi=0;
+ if(!list.length){$("pimg").removeAttribute("src");$("phot").innerHTML="";$("pth").innerHTML="";$("pcap").textContent=`"${set?set.name:""}" ਦੀ ਅਸਲ ਫੋਟੋ ਅਜੇ ਨਹੀਂ ਹੈ। ਉਸ ਸੈੱਟ 'ਤੇ ਫੋਟੋ ਲਗਾਓ, ਜਾਂ ਚਿੱਤਰ ਵੇਖੋ।`;return}
+ const ph=list[pi];$("pimg").src=ph.src;const sv=$("phot");sv.setAttribute("viewBox",`0 0 ${ph.w} ${ph.h}`);
+ sv.innerHTML=(ph.hot||[]).map(([k,pts])=>`<polygon class="hp${S.open===k?" on":""}" data-g="${k}" points="${pts.map(p=>p.join(",")).join(" ")}" stroke-width="${ph.w/170}"/>`).join("");
+ $("pcap").textContent=`${set.name}: ${ph.cap}। ਫੋਟੋ ਵਿੱਚ ਕੱਪੜੇ ਨੂੰ ਛੂਹੋ।`;
+ $("pth").innerHTML=list.length>1?list.map((x,i)=>`<button type="button" class="${i===pi?"on":""}" data-pi="${i}" aria-label="ਫੋਟੋ ${i+1}"><img alt="" src="${esc(x.src)}"></button>`).join(""):"";}
+function advUI(){$("x-jsbox").innerHTML=`<div class="ths">${JSTY.map(d=>`<button type="button" class="th${S.x.js===d[0]?" on":""}" data-js="${d[0]}"><img alt="" src="${TH("js",d[0],"chandoya")}"><span>${d[1]}</span></button>`).join("")}</div>`;Object.keys(XDEF).forEach(k=>{const el=$("x-"+k);if(!el)return;if(el.type==="checkbox")el.checked=!!S.x[k];else{if(document.activeElement!==el)el.value=S.x[k];$("xv-"+k).textContent=S.x[k]}})}
+function all(){norm();advUI();tabUI();window.CH3&&window.CH3.update();photoUI();scene();closeup();setsUI();groupsUI();orderUI();caption();modeUI();save()}
+function openG(k){S.open=k;const x=GROUPS.find(y=>y.k===k);if(x&&x.mode&&x.mode!==S.mode)S.mode=x.mode;all()}
+
+// building animation
+let building=-1,timer=0;
+const ORDER=()=>["chandoya","chadar","rumala","pside",S.mode==="night"?"psukh":"pgranth","mez"];
+function applyReveal(){const o=ORDER();document.querySelectorAll(".grp-g").forEach(el=>{el.classList.toggle("hide",o.indexOf(el.dataset.g)>building)})}
+$("build").onclick=()=>{clearTimeout(timer);const o=ORDER();building=-1;applyReveal();
+ const step=()=>{building++;applyReveal();const x=GROUPS.find(y=>y.k===o[building]);if(x)$("cap").innerHTML=`${building+1}/${o.length}: <b>${x.name}</b> (${x.n})`;
+  if(building<o.length-1)timer=setTimeout(step,900);else timer=setTimeout(()=>{building=-1;caption()},1200)};
+ timer=setTimeout(step,300)};
+
+$("phot").addEventListener("click",e=>{const el=e.target.closest("[data-g]");if(el)openG(el.dataset.g)});
+$("pth").addEventListener("click",e=>{const b=e.target.closest("[data-pi]");if(b){pi=+b.dataset.pi;photoUI()}});
+const setView=v=>{view=v;all();window.CH3&&window.CH3.show(v==="3d")};
+$("v3d").onclick=()=>setView("3d");$("vPhoto").onclick=()=>setView("photo");$("vDraw").onclick=()=>setView("draw");
+$("d3cams").addEventListener("click",e=>{const b=e.target.closest("[data-cam]");if(b&&window.CH3)window.CH3.cam(b.dataset.cam)});
+$("d3mode").onclick=()=>{S.mode=S.mode==="night"?"day":"night";if(S.open==="psukh"&&S.mode==="day")S.open="pgranth";if(S.open==="pgranth"&&S.mode==="night")S.open="psukh";all()};
+let advT=0;
+$("adv").addEventListener("input",e=>{const el=e.target,k=el.id.slice(2);if(!(k in XDEF))return;if(el.type==="checkbox"){S.x[k]=el.checked;all();return}$("xv-"+k).textContent=el.value;clearTimeout(advT);advT=setTimeout(()=>{S.x[k]=+el.value;all()},180)});
+$("adv").addEventListener("click",e=>{const b=e.target.closest("[data-js]");if(b){S.x.js=b.dataset.js;all()}});
+let tab="sets";
+function tabUI(){document.querySelectorAll("[data-tab]").forEach(el=>el.classList.toggle("act",el.dataset.tab===tab));document.querySelectorAll("[data-go]").forEach(el=>el.classList.toggle("on",el.dataset.go===tab))}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){tab=b.dataset.go;tabUI();flatUI()}});
+function flatUI(){const d=$("flatd"),bx=$("flatbox");if(!d.open||!window.CH3||!window.CH3.flat)return;const src=window.CH3.flat(S.open||"chandoya");bx.innerHTML="";if(!src)return;const c=document.createElement("canvas"),w=Math.min(1400,src.width);c.width=w;c.height=Math.round(src.height*w/src.width);c.getContext("2d").drawImage(src,0,0,c.width,c.height);bx.appendChild(c)}
+$("flatd").addEventListener("toggle",flatUI);
+window.CH={get S(){return S},hex,mix,GROUPS,photoOf,openG:k=>{tab="pieces";openG(k)},view:()=>view,refresh:()=>{groupsUI();advUI()},onBuilt:()=>flatUI()};
+$("scene").addEventListener("click",e=>{const el=e.target.closest("[data-g]");if(el)openG(el.dataset.g)});
+$("mDay").onclick=()=>{S.mode="day";if(S.open==="psukh")S.open="pgranth";all()};
+$("mNight").onclick=()=>{S.mode="night";if(S.open==="pgranth")S.open="psukh";all()};
+$("groups").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.open){if(S.open===b.dataset.open){S.open="";all()}else openG(b.dataset.open);return}
+ const k=b.dataset.k,f=b.dataset.f;if(!k)return;S.g[k][f]=STRF.includes(f)?b.dataset.v:+b.dataset.v;all()});
+$("groups").addEventListener("change",e=>{const t=e.target;if(t.dataset.f!=="s")return;const k=t.dataset.k,st=S.sets[+t.value];S.g[k]={...keep(S.g[k]),s:+t.value,c:st.c,a:st.a,m:st.m,d:S.g[k].d==="photo"&&!st.photo?st.d:(st.photo&&S.g[k].d==="photo"?"photo":st.d)};all()});
+$("sets").addEventListener("click",e=>{const b=e.target.closest("[data-apply]");if(!b)return;const i=+b.dataset.apply,t=S.sets[i];S.cur=i;GROUPS.forEach(x=>S.g[x.k]={...keep(S.g[x.k]),s:i,c:t.c,a:t.a,m:t.m,d:t.photo&&t.d==="photo"?"photo":t.d,...((t.over||{})[x.k]||{})});all()});
+$("sets").addEventListener("input",e=>{const t=e.target;if(t.type==="text"){S.sets[+t.dataset.i].name=t.value;groupsUI();orderUI();caption();save()}});
+$("sets").addEventListener("change",e=>{const t=e.target,i=+t.dataset.i;
+ if(t.tagName==="SELECT"){S.sets[i][t.dataset.f]=+t.value;GROUPS.forEach(x=>{if(S.g[x.k].s===i)S.g[x.k][t.dataset.f]=+t.value});all();return}
+ if(t.type==="file"&&t.files[0]){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=640,sc=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);S.sets[i].photo=cv.toDataURL("image/jpeg",.82);all()};im.src=r.result};r.readAsDataURL(t.files[0])}});
+$("addSet").onclick=()=>{S.sets.push({name:"ਸੈੱਟ "+(S.sets.length+1),c:2,a:8,d:"plain",photo:""});all();const el=$("sets").lastElementChild;el&&el.scrollIntoView({behavior:"smooth",inline:"end",block:"nearest"})};
+$("note").addEventListener("input",e=>{S.note=e.target.value;save()});
+$("reset").onclick=()=>{const b=$("reset");if(b.dataset.sure){S=fresh();b.dataset.sure="";b.textContent="ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ";all()}else{b.dataset.sure="1";b.textContent="ਪੱਕਾ? ਦੁਬਾਰਾ ਦੱਬੋ"}};
+$("copy").onclick=async()=>{const d=new Date();const lines=["ਚੰਦੋਆ ਸਾਹਿਬ ਸੈੱਟ ਦਾ ਆਰਡਰ",`ਮਿਤੀ: ${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}`,""];
+ GROUPS.forEach((x,i)=>{const v=S.g[x.k];lines.push(`${i+1}. ${x.name} × ${x.n}: ਸੈੱਟ ${S.sets[v.s]?.name||""}, ਰੰਗ ${cname(v.c)}, ਕਿਨਾਰੀ ${cname(v.a)}, ਬੂਟਾ ${cname(v.m)}, ਨਮੂਨਾ ${dname(v.d)}, ਬੂਟੇ ਦਾ ਰੂਪ ${lname(MEDS,v.md)}, ਕਿਨਾਰੀ ਦਾ ਨਮੂਨਾ ${lname(BORDS,v.bd)}${x.k==="chandoya"?`, ਵਿਚਕਾਰਲਾ ਨਿਸ਼ਾਨ ${lname(EMBS,v.em)}, ਕੋਨੇ ${lname(CORNS,v.cn)}`:""}, ਕੱਪੜਾ ${lname(FABRICS,v.f)}, ਕੰਮ ${lname(WORKS,v.w)}`)});
+ lines.push("",`ਚੰਦੋਏ ਦਾ ਅੰਦਾਜ਼ਨ ਨਾਪ: ${S.x.cw} × ${S.x.cd} ਫੁੱਟ, ਝਾਲਰ ${S.x.jl} ਫੁੱਟ (${lname(JSTY,S.x.js)}${S.x.j2?", ਦੋਹਰੀ":""})${S.x.rn?`, ਆਲੇ ਦੁਆਲੇ ${S.x.rn} ਛੋਟੇ ਬੂਟੇ`:""}${S.x.fr?", ਅੰਦਰਲੀ ਚੌਖਟ":""}${S.x.ry?", ਕਿਰਨਾਂ":""}`);
+ lines.push("",`ਕੁੱਲ ਟੁਕੜੇ: ${GROUPS.reduce((a,x)=>a+x.n,0)}`);if(S.note)lines.push("",S.note);
+ const txt=lines.join("\n"),b=$("copy");try{await navigator.clipboard.writeText(txt);b.textContent="ਕਾਪੀ ਹੋ ਗਿਆ"}catch(e){const n=$("note");n.value=txt;n.select();b.textContent="ਉੱਪਰੋਂ ਚੁਣ ਕੇ ਕਾਪੀ ਕਰੋ"}setTimeout(()=>{b.textContent="ਆਰਡਰ ਕਾਪੀ ਕਰੋ";orderUI()},2500)};
+all();
+}
+</script>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="d3.js"></script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>
